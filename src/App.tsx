@@ -169,7 +169,7 @@ const NadBrandMark: React.FC<{ className?: string; size?: 'sm' | 'md' | 'lg' }> 
 };
 
 function MainAppContent() {
-  const { products } = useCatalog();
+  const { products, openLoginModal } = useCatalog();
   const location = useLocation();
   const navigate = useNavigate();
   // Normalize trailing slashes so direct visits to /about/ etc. select the
@@ -1699,6 +1699,13 @@ const openEmailOptions = () => {
             <p className="select-none">
               &copy; 2026 NAD Furniture UAE. All rights reserved.
             </p>
+            <button
+              type="button"
+              onClick={openLoginModal}
+              className="text-sm text-[#A0AEC0] hover:text-white transition-colors"
+            >
+              Owner Portal
+            </button>
           </div>
         </div>
       </footer>
