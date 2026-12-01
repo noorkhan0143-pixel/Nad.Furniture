@@ -16,7 +16,6 @@ import {
   HardHat,
   Building,
   Play,
-  Lock,
 } from 'lucide-react';
 import {
   SITE_IMAGES,
@@ -170,7 +169,7 @@ const NadBrandMark: React.FC<{ className?: string; size?: 'sm' | 'md' | 'lg' }> 
 };
 
 function MainAppContent() {
-  const { products, openLoginModal } = useCatalog();
+  const { products } = useCatalog();
   const location = useLocation();
   const navigate = useNavigate();
   // Normalize trailing slashes so direct visits to /about/ etc. select the
@@ -196,30 +195,9 @@ function MainAppContent() {
   const [mobileSubmenu, setMobileSubmenu] = useState<string | null>(null);
   const [isVideoPlaying, setIsVideoPlaying] = useState(false);
   const videoRef = useRef<HTMLVideoElement>(null);
-const secretClickCountRef = useRef(0);
-const secretClickTimerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
-
 const openEmailOptions = () => {
   setEmailOptionsOpen(true);
 };
-  // Hidden owner access: shortcut Ctrl+Shift+O / Alt+Shift+O or URL hash #owner
-  // NOT shown publicly to any visitor
-  useEffect(() => {
-    const handleKeyDown = (e: KeyboardEvent) => {
-      if ((e.ctrlKey || e.metaKey || e.altKey) && e.shiftKey && (e.key === 'O' || e.key === 'o')) {
-        e.preventDefault();
-        openLoginModal();
-      }
-    };
-    window.addEventListener('keydown', handleKeyDown);
-
-    if (window.location.hash === '#owner' || window.location.search.includes('owner=true')) {
-      openLoginModal();
-    }
-
-    return () => window.removeEventListener('keydown', handleKeyDown);
-  }, [openLoginModal]);
-
  useEffect(() => {
   setCurrentView(getViewFromPath(normalizedPath));
 
@@ -229,19 +207,6 @@ const openEmailOptions = () => {
     setQuoteModalOpen(false);
   }
 }, [normalizedPath]);
-  const handleSecretOwnerClick = () => {
-    secretClickCountRef.current += 1;
-    if (secretClickTimerRef.current) clearTimeout(secretClickTimerRef.current);
-    if (secretClickCountRef.current >= 4) {
-      secretClickCountRef.current = 0;
-      openLoginModal();
-    } else {
-      secretClickTimerRef.current = setTimeout(() => {
-        secretClickCountRef.current = 0;
-      }, 1500);
-    }
-  };
-
   const toggleVideoPlay = () => {
     if (!videoRef.current) return;
     if (videoRef.current.paused) {
@@ -1734,14 +1699,6 @@ const openEmailOptions = () => {
             <p className="select-none">
               &copy; 2026 NAD Furniture UAE. All rights reserved.
             </p>
-            <button
-              type="button"
-              onClick={openLoginModal}
-              className="inline-flex items-center gap-1.5 text-xs text-[#718096] hover:text-[#cf251d] transition-colors cursor-pointer"
-            >
-              <Lock className="h-3.5 w-3.5" />
-              <span>Owner Portal</span>
-            </button>
           </div>
         </div>
       </footer>
