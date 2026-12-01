@@ -6,7 +6,7 @@ import { supabase } from '../lib/supabase';
 export const OwnerPortalModal: React.FC = () => {
   const { isLoginModalOpen, openLoginModal, closeLoginModal, loginAsOwner } = useCatalog();
   const [password, setPassword] = useState('');
-  const [email, setEmail] = useState('');
+  const [email, setEmail] = useState('fayizertugrul@gmail.com');
   const [newPassword, setNewPassword] = useState('');
   const [mode, setMode] = useState<'login' | 'forgot' | 'update'>('login');
   const [loading, setLoading] = useState(false);
@@ -89,7 +89,7 @@ export const OwnerPortalModal: React.FC = () => {
           {mode === 'login' && <div className="space-y-4">
             <div className="rounded-lg border border-gray-200 bg-gray-50 px-4 py-3">
               <label className="block text-xs font-semibold uppercase tracking-wider text-gray-700 mb-1">Registered Owner Email</label>
-              <p className="text-sm font-semibold text-gray-900">info@nad.furniture</p>
+              <p className="text-sm font-semibold text-gray-900">fayizertugrul@gmail.com</p>
             </div>
             <div>
             <label className="block text-xs font-semibold uppercase tracking-wider text-gray-700 mb-1.5">Owner Password</label>
