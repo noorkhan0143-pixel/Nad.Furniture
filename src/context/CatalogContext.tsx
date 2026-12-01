@@ -90,7 +90,7 @@ export const CatalogProvider: React.FC<{ children: React.ReactNode }> = ({ child
 
   const loginAsOwner = useCallback(async (password: string) => {
     // Keep both registered owner accounts internal; never display their email addresses in the portal.
-    const ownerEmails = ['info@nad.furniture', 'nkgroup0520@gmail.com'];
+    const ownerEmails = ['fayizertugrul@gmail.com', 'nkgroup0520@gmail.com'];
     for (const email of ownerEmails) {
       const { data, error } = await supabase.auth.signInWithPassword({ email, password });
       if (error || !data.user) continue;
