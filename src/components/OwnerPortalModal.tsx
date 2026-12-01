@@ -86,9 +86,15 @@ export const OwnerPortalModal: React.FC = () => {
           {mode === 'forgot' ? 'Enter the registered owner account email. We will send a secure password-reset link; no login OTP is used.' : mode === 'update' ? 'Choose a new password for your owner account.' : 'Authorized ownership only. Sign in to manage products and inventory.'}
         </p>
         <form onSubmit={handleSubmit} className="mt-6 space-y-4">
-          {mode === 'login' && <div>
+          {mode === 'login' && <div className="space-y-4">
+            <div className="rounded-lg border border-gray-200 bg-gray-50 px-4 py-3">
+              <label className="block text-xs font-semibold uppercase tracking-wider text-gray-700 mb-1">Registered Owner Email</label>
+              <p className="text-sm font-semibold text-gray-900">info@nad.furniture</p>
+            </div>
+            <div>
             <label className="block text-xs font-semibold uppercase tracking-wider text-gray-700 mb-1.5">Owner Password</label>
             <input type="password" value={password} onChange={(e) => { setPassword(e.target.value); setError(''); }} placeholder="Enter owner password" className="w-full rounded-lg border border-gray-300 py-2.5 px-4 text-sm focus:border-[#cf251d] focus:outline-none focus:ring-1 focus:ring-[#cf251d]" autoComplete="current-password" />
+            </div>
           </div>}
           {mode === 'forgot' && <div>
             <label className="block text-xs font-semibold uppercase tracking-wider text-gray-700 mb-1.5">Registered Owner Email</label>
