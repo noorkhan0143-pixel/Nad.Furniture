@@ -140,15 +140,16 @@ const SEO_CATEGORY_PAGES: Record<string, SeoCategoryConfig> = {
   },
   "/office-furniture-uae": {
     "slug": "office-furniture-uae",
-    "title": "Office Furniture UAE | NAD Furniture",
-    "h1": "Office Furniture Supplier in UAE",
-    "description": "Explore office desks, tables, chairs and workstations from NAD Furniture for business and commercial spaces across Dubai and the UAE.",
-    "intro": "Furnish workspaces with practical office desks, tables, chairs and workstations. NAD Furniture supports business and project requirements with commercial office furniture supply across Dubai and the UAE.",
-    "categories": [
-      "office-tables",
-      "office-chairs",
-      "office-workstation",
-      "office-furniture"
+    "title": "Office & Home Desks UAE | Office Desks, Workstations & Gaming Tables | NAD Furniture",
+    "h1": "Office & Home Desks",
+    "description": "Explore office desks, workstations, office tables and gaming tables from NAD Furniture for home and commercial workspaces across the UAE.",
+    "intro": "Browse all Office Tables & Desks and Office Workstations products, arranged into Office Desk, Workstations, Office Tables and Gaming Tables.",
+    "categories": ["office-tables", "office-workstation"],
+    "subcategorySections": [
+      { "href": "#office-desk", "label": "Office Desk", "category": "office-tables", "group": "office-desk" },
+      { "href": "#workstations", "label": "Workstations", "category": "office-workstation", "group": "workstations" },
+      { "href": "#office-tables", "label": "Office Tables", "category": "office-tables", "group": "office-tables" },
+      { "href": "#gaming-tables", "label": "Gaming Tables", "category": "office-tables", "group": "gaming-tables" }
     ]
   },
   "/wardrobes-uae": {
@@ -335,12 +336,13 @@ const openEmailOptions = () => {
 
   const categoryTabs = [
     ...categoryGroups
-      .filter((group) => !['king-beds', 'queen-beds', 'double-beds'].includes(group.id))
+      .filter((group) => !['king-beds', 'queen-beds', 'double-beds', 'office-tables', 'office-workstation'].includes(group.id))
       .map((group) => ({
         id: group.id as FilterTab,
         label: group.label,
       })),
     { id: 'beds' as FilterTab, label: 'Double Beds' },
+    { id: 'office-desks' as FilterTab, label: 'Office & Home Desks' },
   ];
 
   const filteredProducts = activeFilter === 'all'
@@ -1204,6 +1206,9 @@ const openEmailOptions = () => {
                   onClick={() => {
                     if (tab.id === 'beds') {
                       navigate('/beds-uae/');
+                      window.scrollTo({ top: 0, behavior: 'smooth' });
+                    } else if (tab.id === 'office-desks') {
+                      navigate('/office-furniture-uae/');
                       window.scrollTo({ top: 0, behavior: 'smooth' });
                     } else {
                       setActiveFilter(tab.id);
