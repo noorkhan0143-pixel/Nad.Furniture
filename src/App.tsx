@@ -143,12 +143,11 @@ const SEO_CATEGORY_PAGES: Record<string, SeoCategoryConfig> = {
     "title": "Office & Home Desks UAE | Office Desks, Workstations & Gaming Tables | NAD Furniture",
     "h1": "Office & Home Desks",
     "description": "Explore office desks, workstations, office tables and gaming tables from NAD Furniture for home and commercial workspaces across the UAE.",
-    "intro": "Browse all Office Tables & Desks and Office Workstations products, arranged into Office Desk, Workstations, Office Tables and Gaming Tables.",
+    "intro": "Browse Office Desk products including office table models, followed by Workstations and Gaming Tables.",
     "categories": ["office-tables", "office-workstation"],
     "subcategorySections": [
       { "href": "#office-desk", "label": "Office Desk", "category": "office-tables", "group": "office-desk" },
       { "href": "#workstations", "label": "Workstations", "category": "office-workstation", "group": "workstations" },
-      { "href": "#office-tables", "label": "Office Tables", "category": "office-tables", "group": "office-tables" },
       { "href": "#gaming-tables", "label": "Gaming Tables", "category": "office-tables", "group": "gaming-tables" }
     ]
   },
