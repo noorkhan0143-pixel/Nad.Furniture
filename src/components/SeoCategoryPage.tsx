@@ -56,7 +56,7 @@ export const SeoCategoryPage: React.FC<Props> = ({ config, products }) => {
                 return product.category === section.category;
               });
               return (
-                <section key={section.category}>
+                <section key={section.group || section.category}>
                   <div id={section.href.startsWith('#') ? section.href.slice(1) : undefined} className="mb-5 flex items-center justify-between border-b border-[#EDF2F7] border-l-[5px] border-l-[#b82105] px-4 py-2">
                     <div>
                       <h2 className="text-[22px] font-bold text-[#1A202C]">{section.label}</h2>
