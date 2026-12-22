@@ -94,17 +94,44 @@ const SEO_CATEGORY_PAGES: Record<string, SeoCategoryConfig> = {
   },
   "/beds-uae": {
     "slug": "beds-uae",
-    "title": "Metal & Bedroom Beds UAE | NAD Furniture",
-    "h1": "Beds Supplier in UAE – Metal & Bedroom Beds",
-    "description": "Explore single, double, queen, king and metal beds from NAD Furniture for homes, accommodation facilities and bulk projects across the UAE.",
-    "intro": "Explore a range of beds for residential, staff accommodation and commercial requirements, including single, double, queen and king-size options. Contact NAD Furniture for product specifications, bulk supply and delivery across the UAE.",
+    "title": "Double Beds UAE | King, Queen & Double Size Beds | NAD Furniture",
+    "h1": "Double Beds",
+    "description": "Explore King Size Beds, Queen Size Beds (160x200) and Double Beds (120x190/140x190) from NAD Furniture in the UAE.",
+    "intro": "Choose from the following bed categories. Open a category to view its products and specifications.",
     "categories": [
-      "beds",
       "king-beds",
       "queen-beds",
-      "double-beds",
-      "single-beds"
+      "double-beds"
+    ],
+    "subcategoryLinks": [
+      { "href": "/king-size-beds-uae/", "label": "King Size Beds" },
+      { "href": "/queen-size-beds-160x200-uae/", "label": "Queen Size Beds (160x200)" },
+      { "href": "/double-beds-120x190-140x190-uae/", "label": "Double Beds (120x190/140x190)" }
     ]
+  },
+  "/king-size-beds-uae": {
+    "slug": "king-size-beds-uae",
+    "title": "King Size Beds UAE | NAD Furniture",
+    "h1": "King Size Beds",
+    "description": "Browse King Size Beds from NAD Furniture with product details and bulk enquiry options across the UAE.",
+    "intro": "Explore King Size Beds from NAD Furniture. Review available products and specifications, and contact our team for bulk orders across the UAE.",
+    "categories": ["king-beds"]
+  },
+  "/queen-size-beds-160x200-uae": {
+    "slug": "queen-size-beds-160x200-uae",
+    "title": "Queen Size Beds (160x200) UAE | NAD Furniture",
+    "h1": "Queen Size Beds (160x200)",
+    "description": "Browse Queen Size Beds (160x200) from NAD Furniture with product details and bulk enquiry options across the UAE.",
+    "intro": "Explore Queen Size Beds (160x200) from NAD Furniture. Review available products and specifications, and contact our team for bulk orders across the UAE.",
+    "categories": ["queen-beds"]
+  },
+  "/double-beds-120x190-140x190-uae": {
+    "slug": "double-beds-120x190-140x190-uae",
+    "title": "Double Beds (120x190/140x190) UAE | NAD Furniture",
+    "h1": "Double Beds (120x190/140x190)",
+    "description": "Browse Double Beds (120x190/140x190) from NAD Furniture with product details and bulk enquiry options across the UAE.",
+    "intro": "Explore Double Beds (120x190/140x190) from NAD Furniture. Review available products and specifications, and contact our team for bulk orders across the UAE.",
+    "categories": ["double-beds"]
   },
   "/office-furniture-uae": {
     "slug": "office-furniture-uae",
