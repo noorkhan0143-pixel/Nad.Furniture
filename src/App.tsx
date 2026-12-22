@@ -328,10 +328,15 @@ const openEmailOptions = () => {
     }, new Map<string, { id: string; label: string; products: ProductItem[] }>()).values()
   );
 
-  const categoryTabs = categoryGroups.map((group) => ({
-    id: group.id as FilterTab,
-    label: group.label,
-  }));
+  const categoryTabs = [
+    ...categoryGroups
+      .filter((group) => !['king-beds', 'queen-beds', 'double-beds'].includes(group.id))
+      .map((group) => ({
+        id: group.id as FilterTab,
+        label: group.label,
+      })),
+    { id: 'beds' as FilterTab, label: 'Double Beds' },
+  ];
 
   const filteredProducts = activeFilter === 'all'
     ? products
@@ -1191,7 +1196,14 @@ const openEmailOptions = () => {
                 <button
                   key={tab.id}
                   type="button"
-                  onClick={() => setActiveFilter(tab.id)}
+                  onClick={() => {
+                    if (tab.id === 'beds') {
+                      navigate('/beds-uae/');
+                      window.scrollTo({ top: 0, behavior: 'smooth' });
+                    } else {
+                      setActiveFilter(tab.id);
+                    }
+                  }}
                   className={`px-3.5 py-1.5 text-xs sm:text-sm font-semibold rounded-[6px] transition-all cursor-pointer whitespace-nowrap shrink-0 ${
                     activeFilter === tab.id
                       ? 'bg-[#b82105] text-white shadow-sm'
