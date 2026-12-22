@@ -45,6 +45,7 @@ export const SeoCategoryPage: React.FC<Props> = ({ config, products }) => {
             ))}
           </nav>
         ) : null}
+        {!config.subcategoryLinks?.length ? (
         <div className="mt-9">
           <div className="mb-5 flex items-end justify-between gap-3 border-b border-[#EDF2F7] pb-3">
             <h2 className="text-xl font-bold text-[#1A202C]">Available Products</h2>
@@ -56,6 +57,7 @@ export const SeoCategoryPage: React.FC<Props> = ({ config, products }) => {
             </div>
           ) : <p className="rounded-lg border border-gray-100 p-6 text-sm text-gray-600">Product details are being updated. Contact NAD Furniture for current availability and specifications.</p>}
         </div>
+        ) : null}
         {config.sections?.length ? (
           <section className="mt-12 max-w-4xl space-y-8" aria-label="Product information">
             {config.sections.map((section) => (
