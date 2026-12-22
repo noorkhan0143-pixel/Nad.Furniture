@@ -8,6 +8,7 @@ export interface SeoCategoryConfig {
   sections?: { heading: string; body: string }[];
   faqs?: { question: string; answer: string }[];
   subcategoryLinks?: { href: string; label: string }[];
+  subcategorySections?: { href: string; label: string; category: string }[];
 }
 interface Props { config: SeoCategoryConfig; products: ProductItem[]; }
 
@@ -36,7 +37,36 @@ export const SeoCategoryPage: React.FC<Props> = ({ config, products }) => {
           <p className="mt-3 text-sm leading-6 text-[#4A5568]">For product details, bulk orders and project quotations, contact NAD Furniture in Dubai, UAE.</p>
           <a href="https://wa.me/971506316560" target="_blank" rel="noopener noreferrer" className="mt-5 inline-flex rounded-md bg-[#b82105] px-5 py-3 text-sm font-semibold text-white hover:bg-[#8f1a05]">Request a Wholesale Quote</a>
         </header>
-        {config.subcategoryLinks?.length ? (
+        {config.subcategorySections?.length ? (
+          <div className="mt-10 space-y-12">
+            {config.subcategorySections.map((section) => {
+              const sectionProducts = products.filter((product) => product.category === section.category);
+              return (
+                <section key={section.category}>
+                  <div className="mb-5 flex items-center justify-between border-b border-[#EDF2F7] border-l-[5px] border-l-[#b82105] px-4 py-2">
+                    <div>
+                      <h2 className="text-[22px] font-bold text-[#1A202C]">{section.label}</h2>
+                      <p className="text-xs text-gray-500">{sectionProducts.length} products</p>
+                    </div>
+                    <a href={section.href} className="inline-flex items-center gap-1.5 text-sm font-medium text-[#000000] hover:text-[#cf251d] transition-colors">
+                      <span>View All ({sectionProducts.length})</span>
+                      <span aria-hidden="true">→</span>
+                    </a>
+                  </div>
+                  {sectionProducts.length ? (
+                    <div className="grid grid-cols-2 gap-5 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5">
+                      {sectionProducts.slice(0, 5).map((product) => (
+                        <ProductCard key={product.id} product={product} onSelect={(item) => navigate('/?product=' + encodeURIComponent(item.id))} />
+                      ))}
+                    </div>
+                  ) : (
+                    <p className="rounded-lg border border-gray-100 p-6 text-sm text-gray-600">Product details are being updated. Contact NAD Furniture for current availability and specifications.</p>
+                  )}
+                </section>
+              );
+            })}
+          </div>
+        ) : config.subcategoryLinks?.length ? (
           <nav aria-label="Bed subcategories" className="mt-8 grid grid-cols-1 gap-3 sm:grid-cols-3">
             {config.subcategoryLinks.map((link) => (
               <a key={link.href} href={link.href} className="rounded-md border border-gray-200 px-4 py-4 text-sm font-semibold text-[#2D3748] hover:border-[#b82105] hover:text-[#b82105]">
@@ -45,7 +75,7 @@ export const SeoCategoryPage: React.FC<Props> = ({ config, products }) => {
             ))}
           </nav>
         ) : null}
-        {!config.subcategoryLinks?.length ? (
+        {!config.subcategoryLinks?.length && !config.subcategorySections?.length ? (
         <div className="mt-9">
           <div className="mb-5 flex items-end justify-between gap-3 border-b border-[#EDF2F7] pb-3">
             <h2 className="text-xl font-bold text-[#1A202C]">Available Products</h2>
