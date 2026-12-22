@@ -618,7 +618,7 @@ const openEmailOptions = () => {
                     onClick={() => handleCategorySelect('single-beds')}
                     className="block w-full px-4 py-2.5 text-left text-[14px] capitalize text-[#F7FAFC] hover:bg-[#2D3748] cursor-pointer"
                   >
-                    Single Beds
+                    Single & Accommodation Beds
                   </button>
                 </div>
               </div>
@@ -804,7 +804,7 @@ const openEmailOptions = () => {
                         onClick={() => handleCategorySelect('single-beds')}
                         className="block py-1.5 hover:text-white cursor-pointer"
                       >
-                        Single Beds
+                        Single & Accommodation Beds
                       </button>
                     </div>
                   )}
