@@ -8,7 +8,7 @@ export interface SeoCategoryConfig {
   sections?: { heading: string; body: string }[];
   faqs?: { question: string; answer: string }[];
   subcategoryLinks?: { href: string; label: string }[];
-  subcategorySections?: { href: string; label: string; category: string }[];
+  subcategorySections?: { href: string; label: string; category: string; group?: string }[];
 }
 interface Props { config: SeoCategoryConfig; products: ProductItem[]; }
 
@@ -40,10 +40,24 @@ export const SeoCategoryPage: React.FC<Props> = ({ config, products }) => {
         {config.subcategorySections?.length ? (
           <div className="mt-10 space-y-12">
             {config.subcategorySections.map((section) => {
-              const sectionProducts = products.filter((product) => product.category === section.category);
+              const sectionProducts = products.filter((product) => {
+                if (section.group === 'office-desk') {
+                  return product.category === 'office-tables' && /desk/i.test(product.title) && !/workstation|gaming/i.test(product.title);
+                }
+                if (section.group === 'workstations') {
+                  return product.category === 'office-workstation' || /workstation/i.test(product.title);
+                }
+                if (section.group === 'office-tables') {
+                  return product.category === 'office-tables' && /table/i.test(product.title) && !/desk|workstation|gaming/i.test(product.title);
+                }
+                if (section.group === 'gaming-tables') {
+                  return ['office-tables', 'office-workstation'].includes(product.category) && /gaming|game table/i.test(product.title + ' ' + product.id);
+                }
+                return product.category === section.category;
+              });
               return (
                 <section key={section.category}>
-                  <div className="mb-5 flex items-center justify-between border-b border-[#EDF2F7] border-l-[5px] border-l-[#b82105] px-4 py-2">
+                  <div id={section.href.startsWith('#') ? section.href.slice(1) : undefined} className="mb-5 flex items-center justify-between border-b border-[#EDF2F7] border-l-[5px] border-l-[#b82105] px-4 py-2">
                     <div>
                       <h2 className="text-[22px] font-bold text-[#1A202C]">{section.label}</h2>
                       <p className="text-xs text-gray-500">{sectionProducts.length} products</p>
@@ -55,7 +69,7 @@ export const SeoCategoryPage: React.FC<Props> = ({ config, products }) => {
                   </div>
                   {sectionProducts.length ? (
                     <div className="grid grid-cols-2 gap-5 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5">
-                      {sectionProducts.slice(0, 5).map((product) => (
+                      {sectionProducts.map((product) => (
                         <ProductCard key={product.id} product={product} onSelect={(item) => navigate('/?product=' + encodeURIComponent(item.id))} />
                       ))}
                     </div>
