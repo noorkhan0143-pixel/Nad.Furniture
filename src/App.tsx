@@ -107,6 +107,11 @@ const SEO_CATEGORY_PAGES: Record<string, SeoCategoryConfig> = {
       { "href": "/king-size-beds-uae/", "label": "King Size Beds" },
       { "href": "/queen-size-beds-160x200-uae/", "label": "Queen Size Beds (160x200)" },
       { "href": "/double-beds-120x190-140x190-uae/", "label": "Double Beds (120x190/140x190)" }
+    ],
+    "subcategorySections": [
+      { "href": "/king-size-beds-uae/", "label": "King Size Beds", "category": "king-beds" },
+      { "href": "/queen-size-beds-160x200-uae/", "label": "Queen Size Beds (160x200)", "category": "queen-beds" },
+      { "href": "/double-beds-120x190-140x190-uae/", "label": "Double Beds (120x190/140x190)", "category": "double-beds" }
     ]
   },
   "/king-size-beds-uae": {
