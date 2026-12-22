@@ -351,7 +351,8 @@ const openEmailOptions = () => {
           return ['beds', 'king-beds', 'queen-beds', 'double-beds', 'single-beds'].includes(item.category);
         }
         if (activeFilter === 'office-furniture') {
-          return ['office-tables', 'office-chairs', 'office-workstation', 'office-furniture'].includes(item.category);
+          const isGamingTable = /gaming|game table/i.test(item.title + ' ' + item.id);
+          return ['office-tables', 'office-chairs', 'office-workstation', 'office-furniture'].includes(item.category) && !isGamingTable;
         }
         return item.category === activeFilter;
       });
