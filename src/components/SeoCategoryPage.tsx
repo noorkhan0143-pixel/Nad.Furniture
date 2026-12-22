@@ -7,6 +7,7 @@ export interface SeoCategoryConfig {
   slug: string; title: string; h1: string; description: string; intro: string; categories: string[];
   sections?: { heading: string; body: string }[];
   faqs?: { question: string; answer: string }[];
+  subcategoryLinks?: { href: string; label: string }[];
 }
 interface Props { config: SeoCategoryConfig; products: ProductItem[]; }
 
@@ -35,6 +36,15 @@ export const SeoCategoryPage: React.FC<Props> = ({ config, products }) => {
           <p className="mt-3 text-sm leading-6 text-[#4A5568]">For product details, bulk orders and project quotations, contact NAD Furniture in Dubai, UAE.</p>
           <a href="https://wa.me/971506316560" target="_blank" rel="noopener noreferrer" className="mt-5 inline-flex rounded-md bg-[#b82105] px-5 py-3 text-sm font-semibold text-white hover:bg-[#8f1a05]">Request a Wholesale Quote</a>
         </header>
+        {config.subcategoryLinks?.length ? (
+          <nav aria-label="Bed subcategories" className="mt-8 grid grid-cols-1 gap-3 sm:grid-cols-3">
+            {config.subcategoryLinks.map((link) => (
+              <a key={link.href} href={link.href} className="rounded-md border border-gray-200 px-4 py-4 text-sm font-semibold text-[#2D3748] hover:border-[#b82105] hover:text-[#b82105]">
+                {link.label}
+              </a>
+            ))}
+          </nav>
+        ) : null}
         <div className="mt-9">
           <div className="mb-5 flex items-end justify-between gap-3 border-b border-[#EDF2F7] pb-3">
             <h2 className="text-xl font-bold text-[#1A202C]">Available Products</h2>
