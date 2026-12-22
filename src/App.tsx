@@ -1187,26 +1187,7 @@ const openEmailOptions = () => {
                       </div>
                       <button
                         type="button"
-                        onClick={() => {
-                          const routeByCategory: Record<string, string> = {
-                            'bunk-beds': '/steel-bunk-beds-uae/',
-                            'steel-lockers': '/steel-lockers-uae/',
-                            'mattress': '/mattresses-uae/',
-                            'wardrobe': '/wardrobes-uae/',
-                            'beds': '/beds-uae/',
-                            'king-beds': '/beds-uae/',
-                            'queen-beds': '/beds-uae/',
-                            'double-beds': '/beds-uae/',
-                            'single-beds': '/beds-uae/',
-                            'office-tables': '/office-furniture-uae/',
-                            'office-chairs': '/office-furniture-uae/',
-                            'office-workstation': '/office-furniture-uae/',
-                            'office-furniture': '/office-furniture-uae/'
-                          };
-                          const route = routeByCategory[group.id];
-                          if (route) navigate(route);
-                          else setActiveFilter(group.id as FilterTab);
-                        }}
+                        onClick={() => setActiveFilter(group.id as FilterTab)}
                         className="inline-flex items-center gap-1.5 text-sm font-medium text-[#000000] hover:text-[#cf251d] transition-colors cursor-pointer"
                       >
                         <span>View All ({group.products.length})</span>
@@ -1214,7 +1195,7 @@ const openEmailOptions = () => {
                       </button>
                     </div>
                     <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5 gap-5">
-                      {group.products.map((product) => (
+                      {group.products.slice(0, 5).map((product) => (
                         <ProductCard key={product.id} product={product} onSelect={(product) => navigate('/?product=' + encodeURIComponent(product.id))} />
                       ))}
                     </div>
