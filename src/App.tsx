@@ -1749,7 +1749,7 @@ const openEmailOptions = () => {
         className="fixed bottom-[0px] lg:bottom-[70px] right-[16px] z-40 w-[76px] h-[76px] hover:scale-110 transition-transform duration-300"
       >
         <img
-          src={`${import.meta.env.BASE_URL}whatsapp-3d-icon.png`}
+          src="/whatsapp-3d-icon.png"
           alt="WhatsApp NAD Furniture"
           className="w-full h-full object-contain drop-shadow-xl"
         />
