@@ -94,11 +94,11 @@ const SEO_CATEGORY_PAGES: Record<string, SeoCategoryConfig> = {
   },
   "/beds-uae": {
     "slug": "beds-uae",
-    "title": "Double Beds (120x190/140x190) UAE | NAD Furniture",
-    "h1": "Double Beds (120x190/140x190)",
-    "description": "Explore Double Beds (120x190/140x190) from NAD Furniture in the UAE.",
-    "intro": "Explore the Double Beds category from NAD Furniture. Contact our team for product availability, specifications and bulk quotations across the UAE.",
-    "categories": ["double-beds"]
+    "title": "Double Beds UAE | King Size & Queen Size Beds | NAD Furniture",
+    "h1": "Double Beds",
+    "description": "Explore all King Size Beds (180x200) and Queen Size Beds (160x200) from NAD Furniture in the UAE, with product details and bulk enquiry options.",
+    "intro": "Browse all available King Size Beds and Queen Size Beds from NAD Furniture. Explore product designs and specifications, and contact our team for bulk orders across the UAE.",
+    "categories": ["king-beds", "queen-beds"]
   },
   "/king-size-beds-uae": {
     "slug": "king-size-beds-uae",
