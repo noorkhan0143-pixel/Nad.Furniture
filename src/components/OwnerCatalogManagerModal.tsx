@@ -32,7 +32,7 @@ export const OwnerCatalogManagerModal: React.FC = () => {
     const matchesCat =
       selectedCategory === 'all' ||
       p.category === selectedCategory ||
-      (selectedCategory === 'beds' && ['beds', 'king-beds', 'queen-beds', 'single-beds'].includes(p.category)) ||
+      (selectedCategory === 'beds' && ['beds', 'king-beds', 'queen-beds', 'single-beds', 'double-beds'].includes(p.category)) ||
       (selectedCategory === 'office-furniture' && ['office-tables', 'office-chairs', 'office-workstation', 'office-furniture'].includes(p.category));
     return matchesSearch && matchesCat;
   });
