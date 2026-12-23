@@ -325,6 +325,7 @@ const openEmailOptions = () => {
     }, new Map<string, { id: string; label: string; products: ProductItem[] }>()).values()
   );
 
+  // Keep the main Double Beds category visible; its five former products now belong to Single Beds.
   const categoryTabs = [
     ...categoryGroups
       .filter((group) => !['king-beds', 'queen-beds', 'office-tables', 'office-workstation'].includes(group.id))
