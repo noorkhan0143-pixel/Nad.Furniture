@@ -42,7 +42,7 @@ export const SeoCategoryPage: React.FC<Props> = ({ config, products }) => {
             {config.subcategorySections.map((section) => {
               const sectionProducts = products.filter((product) => {
                 if (section.group === 'office-desk') {
-                  return product.category === 'office-tables' && /desk/i.test(product.title + ' ' + product.id) && !/gaming/i.test(product.title + ' ' + product.id);
+                  return product.category === 'office-tables' && !/gaming|game table/i.test(product.title + ' ' + product.id);
                 }
                 if (section.group === 'workstations') {
                   return product.category === 'office-workstation';
@@ -51,7 +51,7 @@ export const SeoCategoryPage: React.FC<Props> = ({ config, products }) => {
                   return product.category === 'office-tables' && /table/i.test(product.title) && !/desk|workstation|gaming/i.test(product.title);
                 }
                 if (section.group === 'gaming-tables') {
-                  return ['office-tables', 'office-workstation'].includes(product.category) && /gaming|game table/i.test(product.title + ' ' + product.id);
+                  return ['office-tables', 'office-workstation', 'gaming-tables'].includes(product.category) && /gaming|game table/i.test(product.title + ' ' + product.id);
                 }
                 return product.category === section.category;
               });
