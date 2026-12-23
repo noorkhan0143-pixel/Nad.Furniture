@@ -311,6 +311,19 @@ const openEmailOptions = () => {
     }, new Map<string, { id: string; label: string; products: ProductItem[] }>()).values()
   );
 
+  // Merge King Size and Queen Size into one Double Beds section on the home page.
+  // Keep every product and its original category intact; only group them for display.
+  const homeCategoryGroups = [
+    ...categoryGroups.filter((group) => !['king-beds', 'queen-beds'].includes(group.id)),
+    {
+      id: 'beds',
+      label: 'Double Beds',
+      products: categoryGroups
+        .filter((group) => ['king-beds', 'queen-beds'].includes(group.id))
+        .flatMap((group) => group.products),
+    },
+  ].filter((group) => group.id !== 'beds' || group.products.length > 0);
+
   // Keep the main Double Beds category visible; its five former products now belong to Single Beds.
   const categoryTabs = [
     ...categoryGroups
@@ -1254,7 +1267,7 @@ const openEmailOptions = () => {
 
             {activeFilter === 'all' ? (
               <div className="mt-10 space-y-12">
-                {categoryGroups.map((group) => (
+                {homeCategoryGroups.map((group) => (
                   <div key={group.id}>
                     <div className="flex items-center justify-between border-b border-[#EDF2F7] border-l-[5px] border-l-[#b82105] px-4 py-2 mb-5">
                       <div>
@@ -1277,7 +1290,7 @@ const openEmailOptions = () => {
                     </div>
                   </div>
                 ))}
-                {categoryGroups.length === 0 && (
+                {homeCategoryGroups.length === 0 && (
                   <p className="py-10 text-center text-sm text-gray-500">No products have been added yet.</p>
                 )}
               </div>
