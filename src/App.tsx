@@ -382,6 +382,9 @@ const openEmailOptions = () => {
         if (activeFilter === 'beds') {
           return ['king-beds', 'queen-beds'].includes(item.category);
         }
+        if (activeFilter === 'office-desks') {
+          return ['office-tables', 'office-workstation'].includes(item.category);
+        }
         if (activeFilter === 'office-furniture') {
           const isGamingTable = /gaming|game table/i.test(item.title + ' ' + item.id);
           return ['office-tables', 'office-chairs', 'office-workstation', 'office-furniture'].includes(item.category) && !isGamingTable;
