@@ -16,7 +16,6 @@ export type ProductCategory =
   | 'beds'
   | 'king-beds'
   | 'queen-beds'
-  | 'double-beds'
   | 'single-beds';
 
 export interface ProductItem {
@@ -978,8 +977,8 @@ export const DOUBLE_BEDS: ProductItem[] = [
   {
     "id": "double-bed-decorative-headboard-ash",
     "title": "Double Bed 120×190cm with Decorative Headboard – Ash",
-    "category": "double-beds",
-    "categoryLabel": "Double Beds (120x190 / 140x190)",
+    "category": "single-beds",
+    "categoryLabel": "Single Beds",
     "image": "https://nadfurniture.net/wp-content/uploads/2026/08/Double-Bed-Decorative-Headboard.webp",
     "fallbackImage": "https://nadfurniture.net/wp-content/uploads/2026/08/Double-Bed-Decorative-Headboard.webp",
     "alt": "Double Bed 120×190cm with Decorative Headboard – Ash",
@@ -997,8 +996,8 @@ export const DOUBLE_BEDS: ProductItem[] = [
   {
     "id": "double-bed-panel-headboard-walnut",
     "title": "Double Bed 120×190cm with Panel Headboard – Walnut",
-    "category": "double-beds",
-    "categoryLabel": "Double Beds (120x190 / 140x190)",
+    "category": "single-beds",
+    "categoryLabel": "Single Beds",
     "image": "https://nadfurniture.net/wp-content/uploads/2026/08/Double-Bed-with-Panel-Headboard.webp",
     "fallbackImage": "https://nadfurniture.net/wp-content/uploads/2026/08/Double-Bed-with-Panel-Headboard.webp",
     "alt": "Double Bed 120×190cm with Panel Headboard – Walnut",
@@ -1016,8 +1015,8 @@ export const DOUBLE_BEDS: ProductItem[] = [
   {
     "id": "double-bed-plain-headboard-mahogany",
     "title": "Double Bed 120×190cm with Plain Headboard – Mahogany",
-    "category": "double-beds",
-    "categoryLabel": "Double Beds (120x190 / 140x190)",
+    "category": "single-beds",
+    "categoryLabel": "Single Beds",
     "image": "https://nadfurniture.net/wp-content/uploads/2026/08/Double-Bed-120×190cm-with-Plain-Headboard-–-Mahogany.webp",
     "fallbackImage": "https://nadfurniture.net/wp-content/uploads/2026/08/Double-Bed-120×190cm-with-Plain-Headboard-–-Mahogany.webp",
     "alt": "Double Bed 120×190cm with Plain Headboard – Mahogany",
@@ -1035,8 +1034,8 @@ export const DOUBLE_BEDS: ProductItem[] = [
   {
     "id": "double-bed-storage-headboard-oak",
     "title": "Double Bed 120×190cm with Storage Headboard – Oak",
-    "category": "double-beds",
-    "categoryLabel": "Double Beds (120x190 / 140x190)",
+    "category": "single-beds",
+    "categoryLabel": "Single Beds",
     "image": "https://nadfurniture.net/wp-content/uploads/2026/08/double-bed-oak.webp",
     "fallbackImage": "https://nadfurniture.net/wp-content/uploads/2026/08/double-bed-oak.webp",
     "alt": "Double Bed 120×190cm with Storage Headboard – Oak",
@@ -1054,8 +1053,8 @@ export const DOUBLE_BEDS: ProductItem[] = [
   {
     "id": "double-bed-140x190-white",
     "title": "Double Bed 140×190cm with Panel Headboard – White",
-    "category": "double-beds",
-    "categoryLabel": "Double Beds (120x190 / 140x190)",
+    "category": "single-beds",
+    "categoryLabel": "Single Beds",
     "image": "https://nadfurniture.net/wp-content/uploads/2026/08/Double-Bed-140×190cm-with-Panel-Headboard-White.webp",
     "fallbackImage": "https://nadfurniture.net/wp-content/uploads/2026/08/Double-Bed-140×190cm-with-Panel-Headboard-White.webp",
     "alt": "Double Bed 140×190cm with Panel Headboard – White",
