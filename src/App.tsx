@@ -415,7 +415,7 @@ const openEmailOptions = () => {
       </a>
 
       {/* Header */}
-      <header id="masthead" className="w-full bg-[#000000] text-white relative z-30">
+      <header id="masthead" className="sticky top-0 w-full bg-[#000000] text-white z-40 shadow-[0_2px_10px_rgba(0,0,0,0.18)]">
         {/* Top Utility Bar (Desktop) */}
         <div
           className="hidden lg:block bg-[#131313]"
@@ -493,52 +493,43 @@ const openEmailOptions = () => {
               </button>
             </nav>
 
-            <div className="flex items-center gap-3 text-[15px] font-semibold whitespace-nowrap shrink-0">
-              <button
-  type="button"
-  onClick={openEmailOptions}
-  className="inline-flex items-center gap-1.5 text-[#EDF2F7] hover:text-white transition-colors"
->
-  <span aria-hidden="true" className="text-[12px]">
-    ✉
-  </span>
-  <span>info@NAD.furniture</span>
-</button>
-              <a
-                href={`https://wa.me/${WHATSAPP_NUMBER}`}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="inline-flex items-center gap-2 text-white hover:text-[#25D366] transition-colors"
-              >
-                <img
-                  src={SITE_IMAGES.whatsappIcon}
-                  alt="WhatsApp"
-                  width={24}
-                  height={24}
-                  referrerPolicy="no-referrer"
-                  onError={(e) => {
-                    e.currentTarget.style.display = 'none';
-                  }}
-                  className="h-6 w-6 object-contain"
-                />
-                <span className="tabular-nums">+971 50 631 6560</span>
-              </a>
-            </div>
+
           </div>
         </div>
 
         {/* Main Header Bar */}
         <div className="bg-[#000000]">
           <div className="mx-auto flex min-h-[80px] max-w-[1290px] items-center justify-between px-6">
-            {/* Left: Red NAD Brand Logo */}
-            <button
-              type="button"
-              onClick={handleHomeClick}
-              className="flex items-center py-2 whitespace-nowrap shrink-0 cursor-pointer"
-              aria-label="NAD Furniture Home"
-            >
-              <NadBrandMark />
-            </button>
+            {/* Brand and contact details */}
+            <div className="flex min-w-0 flex-col items-center lg:items-start">
+              <button
+                type="button"
+                onClick={handleHomeClick}
+                className="flex items-center py-1 whitespace-nowrap shrink-0 cursor-pointer"
+                aria-label="NAD Furniture Home"
+              >
+                <NadBrandMark />
+              </button>
+              <div className="mt-1.5 flex flex-wrap items-center justify-center lg:justify-start gap-x-3 gap-y-1 text-[11px] sm:text-xs font-medium text-[#D7DCE2]">
+                <button
+                  type="button"
+                  onClick={openEmailOptions}
+                  className="inline-flex items-center gap-1.5 rounded-full border border-white/15 bg-white/[0.04] px-2.5 py-1 hover:text-white hover:border-white/30 transition-colors"
+                >
+                  <span aria-hidden="true" className="text-[13px]">✉</span>
+                  <span>info@NAD.furniture</span>
+                </button>
+                <a
+                  href={`https://wa.me/${WHATSAPP_NUMBER}`}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex items-center gap-1.5 rounded-full border border-white/15 bg-white/[0.04] px-2.5 py-1 hover:text-[#25D366] hover:border-[#25D366]/50 transition-colors"
+                >
+                  <span className="inline-flex h-4 w-4 items-center justify-center rounded-full bg-[#25D366] text-[10px] font-bold text-black">W</span>
+                  <span>WhatsApp: <span className="tabular-nums">+971 50 631 6560</span></span>
+                </a>
+              </div>
+            </div>
 
             {/* Center: Primary Navigation (Desktop) */}
             <nav
