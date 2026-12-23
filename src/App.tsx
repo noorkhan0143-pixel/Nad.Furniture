@@ -344,9 +344,7 @@ const openEmailOptions = () => {
       title: 'Bedroom Furniture',
       items: [
         { label: 'Single Beds', category: 'single-beds' as FilterTab },
-        { label: 'King Size Beds (180x200)', category: 'king-beds' as FilterTab },
-        { label: 'Queen Size Beds (160x200)', category: 'queen-beds' as FilterTab },
-        { label: 'Double Beds (120x190 / 140x190)', category: 'double-beds' as FilterTab },
+        { label: 'Double Beds', category: 'beds' as FilterTab },
         { label: 'Wardrobes', category: 'wardrobe' as FilterTab },
       ],
     },
@@ -361,7 +359,7 @@ const openEmailOptions = () => {
     ? products
     : products.filter((item) => {
         if (activeFilter === 'beds') {
-          return ['beds', 'king-beds', 'queen-beds', 'single-beds'].includes(item.category);
+          return ['king-beds', 'queen-beds'].includes(item.category);
         }
         if (activeFilter === 'office-furniture') {
           const isGamingTable = /gaming|game table/i.test(item.title + ' ' + item.id);
