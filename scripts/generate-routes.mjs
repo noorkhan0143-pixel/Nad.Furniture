@@ -43,8 +43,8 @@ const pages = [
   },
   {
     path: 'beds-uae',
-    title: 'Metal & Bedroom Beds UAE | NAD Furniture',
-    description: 'Explore single, double, queen, king and metal beds from NAD Furniture for homes, accommodation facilities and bulk projects across the UAE.'
+    title: 'Double Beds (120x190/140x190) UAE | NAD Furniture',
+    description: 'Explore Double Beds (120x190/140x190) from NAD Furniture with product availability and bulk enquiry options across the UAE.'
   },
   {
     path: 'king-size-beds-uae',
