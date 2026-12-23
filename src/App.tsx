@@ -332,6 +332,7 @@ const openEmailOptions = () => {
         id: group.id as FilterTab,
         label: group.label,
       })),
+    { id: 'beds' as FilterTab, label: 'Double Beds' },
     { id: 'office-desks' as FilterTab, label: 'Office & Home Desks' },
   ];
 
@@ -358,6 +359,7 @@ const openEmailOptions = () => {
         { label: 'Single Beds', category: 'single-beds' as FilterTab },
         { label: 'King Size Beds (180x200)', category: 'king-beds' as FilterTab },
         { label: 'Queen Size Beds (160x200)', category: 'queen-beds' as FilterTab },
+        { label: 'Double Beds (120x190 / 140x190)', category: 'double-beds' as FilterTab },
         { label: 'Wardrobes', category: 'wardrobe' as FilterTab },
       ],
     },
