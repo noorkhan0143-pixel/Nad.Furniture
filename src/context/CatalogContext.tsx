@@ -32,7 +32,32 @@ export const CatalogProvider: React.FC<{ children: React.ReactNode }> = ({ child
     const { data, error } = await supabase.from('nad_products').select('id, product').order('updated_at', { ascending: false });
     if (error) { console.error('Supabase products load failed:', error.message); setSaveStatus('error'); return; }
     if (data?.length) {
-      const rows = data.map((row: any) => row.product as ProductItem).filter((p: any) => p?.id && p?.title);
+      const movedIds = new Set([
+        'double-bed-decorative-headboard-ash',
+        'double-bed-panel-headboard-walnut',
+        'double-bed-plain-headboard-mahogany',
+        'double-bed-storage-headboard-oak',
+        'double-bed-140x190-white',
+      ]);
+      const sourceRows = data.map((row: any) => row.product as ProductItem).filter((p: any) => p?.id && p?.title);
+      const rows = sourceRows.map((product) =>
+        movedIds.has(product.id)
+          ? { ...product, category: 'single-beds' as ProductItem['category'], categoryLabel: 'Single Beds' }
+          : product
+      );
+      const changedProducts = rows.filter((product, index) =>
+        movedIds.has(product.id) &&
+        (product.category !== sourceRows[index].category || product.categoryLabel !== sourceRows[index].categoryLabel)
+      );
+      if (migrateIfEmpty && changedProducts.length) {
+        const { error: moveError } = await supabase.from('nad_products').upsert(
+          changedProducts.map((product) => ({ id: product.id, product, updated_at: new Date().toISOString() }))
+        );
+        if (moveError) {
+          console.error('Single Beds category migration failed:', moveError.message);
+          setSaveStatus('error');
+        }
+      }
       setProducts(rows); localStorage.setItem(STORAGE_CATALOG_KEY, JSON.stringify(rows));
     } else if (migrateIfEmpty) {
       let legacy: ProductItem[] = ALL_PRODUCTS;
