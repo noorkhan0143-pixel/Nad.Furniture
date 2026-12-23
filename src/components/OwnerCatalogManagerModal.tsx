@@ -32,7 +32,7 @@ export const OwnerCatalogManagerModal: React.FC = () => {
     const matchesCat =
       selectedCategory === 'all' ||
       p.category === selectedCategory ||
-      (selectedCategory === 'beds' && ['beds', 'king-beds', 'queen-beds', 'double-beds', 'single-beds'].includes(p.category)) ||
+      (selectedCategory === 'beds' && ['beds', 'king-beds', 'queen-beds', 'single-beds'].includes(p.category)) ||
       (selectedCategory === 'office-furniture' && ['office-tables', 'office-chairs', 'office-workstation', 'office-furniture'].includes(p.category));
     return matchesSearch && matchesCat;
   });
@@ -119,7 +119,6 @@ export const OwnerCatalogManagerModal: React.FC = () => {
               <option value="beds">All Bedroom Beds</option>
               <option value="king-beds">King Size Beds</option>
               <option value="queen-beds">Queen Size Beds</option>
-              <option value="double-beds">Double Beds</option>
               <option value="single-beds">Single Beds</option>
               {availableCategories.map(([value, label]) => (
                 <option key={value} value={value}>{label}</option>
