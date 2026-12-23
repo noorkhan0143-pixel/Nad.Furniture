@@ -94,24 +94,24 @@ const SEO_CATEGORY_PAGES: Record<string, SeoCategoryConfig> = {
   },
   "/beds-uae": {
     "slug": "beds-uae",
-    "title": "Double Beds UAE | King, Queen & Double Size Beds | NAD Furniture",
-    "h1": "Double Beds",
-    "description": "Explore King Size Beds, Queen Size Beds (160x200) and Double Beds (120x190/140x190) from NAD Furniture in the UAE.",
+    "title": "Bedroom Beds UAE | Single, King & Queen Size Beds | NAD Furniture",
+    "h1": "Bedroom Beds",
+    "description": "Explore Single Beds, King Size Beds and Queen Size Beds from NAD Furniture in the UAE.",
     "intro": "Choose from the following bed categories. Open a category to view its products and specifications.",
     "categories": [
+      "single-beds",
       "king-beds",
-      "queen-beds",
-      "double-beds"
+      "queen-beds"
     ],
     "subcategoryLinks": [
+      { "href": "/single-beds-uae/", "label": "Single Beds" },
       { "href": "/king-size-beds-uae/", "label": "King Size Beds" },
-      { "href": "/queen-size-beds-160x200-uae/", "label": "Queen Size Beds (160x200)" },
-      { "href": "/double-beds-120x190-140x190-uae/", "label": "Double Beds (120x190/140x190)" }
+      { "href": "/queen-size-beds-160x200-uae/", "label": "Queen Size Beds (160x200)" }
     ],
     "subcategorySections": [
+      { "href": "/single-beds-uae/", "label": "Single Beds", "category": "single-beds" },
       { "href": "/king-size-beds-uae/", "label": "King Size Beds", "category": "king-beds" },
-      { "href": "/queen-size-beds-160x200-uae/", "label": "Queen Size Beds (160x200)", "category": "queen-beds" },
-      { "href": "/double-beds-120x190-140x190-uae/", "label": "Double Beds (120x190/140x190)", "category": "double-beds" }
+      { "href": "/queen-size-beds-160x200-uae/", "label": "Queen Size Beds (160x200)", "category": "queen-beds" }
     ]
   },
   "/king-size-beds-uae": {
@@ -129,14 +129,6 @@ const SEO_CATEGORY_PAGES: Record<string, SeoCategoryConfig> = {
     "description": "Browse Queen Size Beds (160x200) from NAD Furniture with product details and bulk enquiry options across the UAE.",
     "intro": "Explore Queen Size Beds (160x200) from NAD Furniture. Review available products and specifications, and contact our team for bulk orders across the UAE.",
     "categories": ["queen-beds"]
-  },
-  "/double-beds-120x190-140x190-uae": {
-    "slug": "double-beds-120x190-140x190-uae",
-    "title": "Double Beds (120x190/140x190) UAE | NAD Furniture",
-    "h1": "Double Beds (120x190/140x190)",
-    "description": "Browse Double Beds (120x190/140x190) from NAD Furniture with product details and bulk enquiry options across the UAE.",
-    "intro": "Explore Double Beds (120x190/140x190) from NAD Furniture. Review available products and specifications, and contact our team for bulk orders across the UAE.",
-    "categories": ["double-beds"]
   },
   "/office-furniture-uae": {
     "slug": "office-furniture-uae",
@@ -335,12 +327,11 @@ const openEmailOptions = () => {
 
   const categoryTabs = [
     ...categoryGroups
-      .filter((group) => !['king-beds', 'queen-beds', 'double-beds', 'office-tables', 'office-workstation'].includes(group.id))
+      .filter((group) => !['king-beds', 'queen-beds', 'office-tables', 'office-workstation'].includes(group.id))
       .map((group) => ({
         id: group.id as FilterTab,
         label: group.label,
       })),
-    { id: 'beds' as FilterTab, label: 'Double Beds' },
     { id: 'office-desks' as FilterTab, label: 'Office & Home Desks' },
   ];
 
@@ -367,7 +358,6 @@ const openEmailOptions = () => {
         { label: 'Single Beds', category: 'single-beds' as FilterTab },
         { label: 'King Size Beds (180x200)', category: 'king-beds' as FilterTab },
         { label: 'Queen Size Beds (160x200)', category: 'queen-beds' as FilterTab },
-        { label: 'Double Beds (120x190 / 140x190)', category: 'double-beds' as FilterTab },
         { label: 'Wardrobes', category: 'wardrobe' as FilterTab },
       ],
     },
@@ -382,7 +372,7 @@ const openEmailOptions = () => {
     ? products
     : products.filter((item) => {
         if (activeFilter === 'beds') {
-          return ['beds', 'king-beds', 'queen-beds', 'double-beds', 'single-beds'].includes(item.category);
+          return ['beds', 'king-beds', 'queen-beds', 'single-beds'].includes(item.category);
         }
         if (activeFilter === 'office-furniture') {
           const isGamingTable = /gaming|game table/i.test(item.title + ' ' + item.id);
@@ -679,13 +669,6 @@ const openEmailOptions = () => {
                   </button>
                   <button
                     type="button"
-                    onClick={() => handleCategorySelect('double-beds')}
-                    className="block w-full px-4 py-2.5 text-left text-[14px] capitalize text-[#F7FAFC] hover:bg-[#2D3748] border-b border-white/10 cursor-pointer"
-                  >
-                    Double Bed
-                  </button>
-                  <button
-                    type="button"
                     onClick={() => handleCategorySelect('single-beds')}
                     className="block w-full px-4 py-2.5 text-left text-[14px] capitalize text-[#F7FAFC] hover:bg-[#2D3748] cursor-pointer"
                   >
@@ -862,13 +845,6 @@ const openEmailOptions = () => {
                         className="block py-1.5 hover:text-white cursor-pointer"
                       >
                         Queen Size Bed
-                      </button>
-                      <button
-                        type="button"
-                        onClick={() => handleCategorySelect('double-beds')}
-                        className="block py-1.5 hover:text-white cursor-pointer"
-                      >
-                        Double Bed
                       </button>
                       <button
                         type="button"
