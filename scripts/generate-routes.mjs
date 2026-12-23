@@ -57,11 +57,6 @@ const pages = [
     description: 'Browse Queen Size Beds (160x200) from NAD Furniture with product details and bulk enquiry options across the UAE.'
   },
   {
-    path: 'double-beds-120x190-140x190-uae',
-    title: 'Double Beds (120x190/140x190) UAE | NAD Furniture',
-    description: 'Browse Double Beds in 120x190 and 140x190 sizes from NAD Furniture with product details and bulk enquiry options across the UAE.'
-  },
-  {
     path: 'office-furniture-uae',
     title: 'Office Furniture UAE | NAD Furniture',
     description: 'Explore office desks, tables, chairs and workstations from NAD Furniture for business and commercial spaces across Dubai and the UAE.'
