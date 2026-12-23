@@ -344,6 +344,40 @@ const openEmailOptions = () => {
     { id: 'office-desks' as FilterTab, label: 'Office & Home Desks' },
   ];
 
+  // Furniture menu is built only from categories and product images already present in the live catalogue.
+  const furnitureMenuGroups = [
+    {
+      title: 'Staff & Accommodation',
+      items: [
+        { label: 'Bunk Beds', category: 'bunk-beds' as FilterTab },
+        { label: 'Medical & Camp Mattresses', category: 'mattress' as FilterTab },
+        { label: 'Steel Lockers & Cabinets', category: 'steel-lockers' as FilterTab },
+      ],
+    },
+    {
+      title: 'Office Furniture',
+      items: [
+        { label: 'Office Tables & Desks', category: 'office-tables' as FilterTab },
+        { label: 'Office Workstations', category: 'office-workstation' as FilterTab },
+      ],
+    },
+    {
+      title: 'Bedroom Furniture',
+      items: [
+        { label: 'Single Beds', category: 'single-beds' as FilterTab },
+        { label: 'King Size Beds (180x200)', category: 'king-beds' as FilterTab },
+        { label: 'Queen Size Beds (160x200)', category: 'queen-beds' as FilterTab },
+        { label: 'Double Beds (120x190 / 140x190)', category: 'double-beds' as FilterTab },
+        { label: 'Wardrobes', category: 'wardrobe' as FilterTab },
+      ],
+    },
+  ];
+  const furnitureMenuImages: Record<string, string> = {
+    'Staff & Accommodation': products.find((item) => item.category === 'bunk-beds')?.image || SITE_IMAGES.catBunkBed,
+    'Office Furniture': products.find((item) => item.category === 'office-tables')?.image || SITE_IMAGES.officeFurniture,
+    'Bedroom Furniture': products.find((item) => item.category === 'single-beds')?.image || SITE_IMAGES.kingBed1,
+  };
+
   const filteredProducts = activeFilter === 'all'
     ? products
     : products.filter((item) => {
@@ -422,6 +456,43 @@ const openEmailOptions = () => {
               >
                 About Us
               </button>
+              <div className="relative group py-1">
+                <button
+                  type="button"
+                  aria-haspopup="true"
+                  className="inline-flex items-center gap-1 hover:text-[#b82105] transition-colors whitespace-nowrap shrink-0 cursor-pointer"
+                >
+                  Furniture Categories
+                  <ChevronDown className="h-3.5 w-3.5" />
+                </button>
+                <div className="invisible opacity-0 group-hover:visible group-hover:opacity-100 group-focus-within:visible group-focus-within:opacity-100 transition-all duration-150 absolute left-0 top-full w-[760px] rounded-b-xl bg-white p-5 text-[#1A202C] shadow-2xl ring-1 ring-black/10 z-50">
+                  <div className="grid grid-cols-3 gap-5">
+                    {furnitureMenuGroups.map((group) => (
+                      <section key={group.title} className="min-w-0">
+                        <img
+                          src={furnitureMenuImages[group.title]}
+                          alt=""
+                          className="mb-3 h-24 w-full rounded-md object-cover"
+                          loading="lazy"
+                        />
+                        <h3 className="mb-2 border-b border-[#e5e7eb] pb-2 text-sm font-bold text-[#9b1c1c]">{group.title}</h3>
+                        <div className="space-y-1">
+                          {group.items.map((item) => (
+                            <button
+                              key={item.category}
+                              type="button"
+                              onClick={() => handleCategorySelect(item.category)}
+                              className="block w-full rounded px-2 py-2 text-left text-[13px] font-medium normal-case hover:bg-[#f7f1e5] hover:text-[#9b1c1c]"
+                            >
+                              {item.label}
+                            </button>
+                          ))}
+                        </div>
+                      </section>
+                    ))}
+                  </div>
+                </div>
+              </div>
               <button
                 type="button"
                 onClick={handleProjectGalleryClick}
@@ -817,6 +888,36 @@ const openEmailOptions = () => {
                 >
                   About Us
                 </button>
+                <div>
+                  <button
+                    type="button"
+                    onClick={() => setMobileSubmenu(mobileSubmenu === 'furniture-categories' ? null : 'furniture-categories')}
+                    className="flex w-full items-center justify-between py-3.5 text-left font-medium text-[#F7FAFC] cursor-pointer"
+                    aria-expanded={mobileSubmenu === 'furniture-categories'}
+                  >
+                    <span>Furniture Categories</span>
+                    <ChevronDown className={`h-4 w-4 transition-transform ${mobileSubmenu === 'furniture-categories' ? 'rotate-180' : ''}`} />
+                  </button>
+                  {mobileSubmenu === 'furniture-categories' && (
+                    <div className="space-y-3 pb-3 pl-4 text-xs text-[#CBD5E0]">
+                      {furnitureMenuGroups.map((group) => (
+                        <section key={group.title}>
+                          <div className="mb-1 font-bold text-white">{group.title}</div>
+                          {group.items.map((item) => (
+                            <button
+                              key={item.category}
+                              type="button"
+                              onClick={() => handleCategorySelect(item.category)}
+                              className="block py-1.5 text-left hover:text-white cursor-pointer"
+                            >
+                              {item.label}
+                            </button>
+                          ))}
+                        </section>
+                      ))}
+                    </div>
+                  )}
+                </div>
                 <button
                   type="button"
                   onClick={handleProjectGalleryClick}
