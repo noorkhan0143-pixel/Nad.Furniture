@@ -40,11 +40,20 @@ export const CatalogProvider: React.FC<{ children: React.ReactNode }> = ({ child
         'double-bed-140x190-white',
       ]);
       const sourceRows = data.map((row: any) => row.product as ProductItem).filter((p: any) => p?.id && p?.title);
-      const rows = sourceRows.map((product) =>
+      const normalizedRows = sourceRows.map((product) =>
         movedIds.has(product.id)
           ? { ...product, category: 'single-beds' as ProductItem['category'], categoryLabel: 'Single Beds' }
           : product
       );
+      // Keep the existing King and Queen catalogue items available even when they
+      // have not yet been saved in the Supabase product table.
+      const savedIds = new Set(normalizedRows.map((product) => product.id));
+      const missingKingQueenProducts = ALL_PRODUCTS.filter(
+        (product) =>
+          ['king-beds', 'queen-beds'].includes(product.category) &&
+          !savedIds.has(product.id)
+      );
+      const rows = [...normalizedRows, ...missingKingQueenProducts];
       const changedProducts = rows.filter((product, index) =>
         movedIds.has(product.id) &&
         (product.category !== sourceRows[index].category || product.categoryLabel !== sourceRows[index].categoryLabel)
