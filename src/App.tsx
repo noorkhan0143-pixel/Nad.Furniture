@@ -627,23 +627,9 @@ const openEmailOptions = () => {
                   <button
                     type="button"
                     onClick={() => handleCategorySelect('beds')}
-                    className="block w-full px-4 py-2.5 text-left text-[13px] font-semibold uppercase tracking-wider text-[#cf251d] hover:bg-[#2D3748] border-b border-white/10 cursor-pointer"
+                    className="block w-full px-4 py-3 text-left text-[14px] font-semibold text-[#F7FAFC] hover:bg-[#2D3748] border-b border-white/10 cursor-pointer"
                   >
-                    All Bedroom Beds
-                  </button>
-                  <button
-                    type="button"
-                    onClick={() => handleCategorySelect('king-beds')}
-                    className="block w-full px-4 py-2.5 text-left text-[14px] capitalize text-[#F7FAFC] hover:bg-[#2D3748] border-b border-white/10 cursor-pointer"
-                  >
-                    King Size Bed
-                  </button>
-                  <button
-                    type="button"
-                    onClick={() => handleCategorySelect('queen-beds')}
-                    className="block w-full px-4 py-2.5 text-left text-[14px] capitalize text-[#F7FAFC] hover:bg-[#2D3748] border-b border-white/10 cursor-pointer"
-                  >
-                    Queen Size Bed
+                    Double Beds
                   </button>
                   <button
                     type="button"
@@ -806,23 +792,9 @@ const openEmailOptions = () => {
                       <button
                         type="button"
                         onClick={() => handleCategorySelect('beds')}
-                        className="block py-1.5 font-semibold text-[#cf251d] hover:text-white cursor-pointer"
+                        className="block py-1.5 font-semibold hover:text-white cursor-pointer"
                       >
-                        All Bedroom Beds
-                      </button>
-                      <button
-                        type="button"
-                        onClick={() => handleCategorySelect('king-beds')}
-                        className="block py-1.5 hover:text-white cursor-pointer"
-                      >
-                        King Size Bed
-                      </button>
-                      <button
-                        type="button"
-                        onClick={() => handleCategorySelect('queen-beds')}
-                        className="block py-1.5 hover:text-white cursor-pointer"
-                      >
-                        Queen Size Bed
+                        Double Beds
                       </button>
                       <button
                         type="button"
