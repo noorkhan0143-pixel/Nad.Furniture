@@ -238,11 +238,16 @@ const openEmailOptions = () => {
   };
 
   const handleCategorySelect = (category: FilterTab) => {
+    setMobileMenuOpen(false);
+    if (category === 'office-desks') {
+      navigate('/office-furniture-uae/');
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+      return;
+    }
     if (currentView !== 'home') {
       setCurrentView('home');
     }
     setActiveFilter(category);
-    setMobileMenuOpen(false);
     setTimeout(() => {
       const el = document.getElementById('featured-items');
       if (el) {
