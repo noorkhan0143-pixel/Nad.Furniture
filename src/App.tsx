@@ -336,6 +336,14 @@ const openEmailOptions = () => {
     { id: 'office-desks' as FilterTab, label: 'Office & Home Desks' },
   ];
 
+  // Keep the top Furniture Categories menu in sync with the category filters shown below.
+  const furnitureCategoryLinks = [
+    { id: 'all' as FilterTab, label: 'All Categories' },
+    ...categoryTabs.filter((tab, index, tabs) =>
+      tabs.findIndex((candidate) => candidate.id === tab.id) === index
+    ),
+  ];
+
   // Furniture menu is built only from categories and product images already present in the live catalogue.
   const furnitureMenuGroups = [
     {
@@ -455,30 +463,17 @@ const openEmailOptions = () => {
                   Furniture Categories
                   <ChevronDown className="h-3.5 w-3.5" />
                 </button>
-                <div className="invisible opacity-0 group-hover:visible group-hover:opacity-100 group-focus-within:visible group-focus-within:opacity-100 transition-all duration-150 absolute left-0 top-full w-[760px] rounded-b-xl bg-white p-5 text-[#1A202C] shadow-2xl ring-1 ring-black/10 z-50">
-                  <div className="grid grid-cols-3 gap-5">
-                    {furnitureMenuGroups.map((group) => (
-                      <section key={group.title} className="min-w-0">
-                        <img
-                          src={furnitureMenuImages[group.title]}
-                          alt=""
-                          className="mb-3 h-24 w-full rounded-md object-cover"
-                          loading="lazy"
-                        />
-                        <h3 className="mb-2 border-b border-[#e5e7eb] pb-2 text-sm font-bold text-[#9b1c1c]">{group.title}</h3>
-                        <div className="space-y-1">
-                          {group.items.map((item) => (
-                            <button
-                              key={item.category}
-                              type="button"
-                              onClick={() => handleCategorySelect(item.category)}
-                              className="block w-full rounded px-2 py-2 text-left text-[13px] font-medium normal-case hover:bg-[#f7f1e5] hover:text-[#9b1c1c]"
-                            >
-                              {item.label}
-                            </button>
-                          ))}
-                        </div>
-                      </section>
+                <div className="invisible opacity-0 group-hover:visible group-hover:opacity-100 group-focus-within:visible group-focus-within:opacity-100 transition-all duration-150 absolute left-0 top-full w-[520px] max-w-[90vw] rounded-b-xl bg-white p-4 text-[#1A202C] shadow-2xl ring-1 ring-black/10 z-50">
+                  <div className="grid grid-cols-2 gap-1">
+                    {furnitureCategoryLinks.map((item) => (
+                      <button
+                        key={item.id}
+                        type="button"
+                        onClick={() => handleCategorySelect(item.id)}
+                        className="block w-full rounded px-3 py-2.5 text-left text-[13px] font-semibold normal-case text-[#1A202C] hover:bg-[#f7f1e5] hover:text-[#9b1c1c]"
+                      >
+                        {item.label}
+                      </button>
                     ))}
                   </div>
                 </div>
@@ -838,21 +833,16 @@ const openEmailOptions = () => {
                     <ChevronDown className={`h-4 w-4 transition-transform ${mobileSubmenu === 'furniture-categories' ? 'rotate-180' : ''}`} />
                   </button>
                   {mobileSubmenu === 'furniture-categories' && (
-                    <div className="space-y-3 pb-3 pl-4 text-xs text-[#CBD5E0]">
-                      {furnitureMenuGroups.map((group) => (
-                        <section key={group.title}>
-                          <div className="mb-1 font-bold text-white">{group.title}</div>
-                          {group.items.map((item) => (
-                            <button
-                              key={item.category}
-                              type="button"
-                              onClick={() => handleCategorySelect(item.category)}
-                              className="block py-1.5 text-left hover:text-white cursor-pointer"
-                            >
-                              {item.label}
-                            </button>
-                          ))}
-                        </section>
+                    <div className="grid grid-cols-2 gap-x-4 gap-y-1 pb-3 pl-4 text-xs text-[#CBD5E0]">
+                      {furnitureCategoryLinks.map((item) => (
+                        <button
+                          key={item.id}
+                          type="button"
+                          onClick={() => handleCategorySelect(item.id)}
+                          className="block py-2 text-left hover:text-white cursor-pointer"
+                        >
+                          {item.label}
+                        </button>
                       ))}
                     </div>
                   )}
