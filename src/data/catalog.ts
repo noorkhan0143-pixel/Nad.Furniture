@@ -16,7 +16,8 @@ export type ProductCategory =
   | 'beds'
   | 'king-beds'
   | 'queen-beds'
-  | 'single-beds';
+  | 'single-beds'
+  | 'double-beds';
 
 export interface ProductItem {
   id: string;
