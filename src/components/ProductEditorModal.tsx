@@ -16,7 +16,6 @@ const CATEGORIES: { value: ProductCategory; label: string }[] = [
   { value: 'beds', label: 'All Bedroom Beds' },
   { value: 'king-beds', label: 'King Size Beds' },
   { value: 'queen-beds', label: 'Queen Size Beds' },
-  { value: 'double-beds', label: 'Double Beds' },
   { value: 'single-beds', label: 'Single Beds' },
 ];
 
