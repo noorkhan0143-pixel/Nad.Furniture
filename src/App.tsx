@@ -323,7 +323,7 @@ const openEmailOptions = () => {
       const key = String(product.category || 'other');
       const current = groups.get(key) || {
         id: key,
-        label: product.categoryLabel || key.replace(/[-_]/g, ' ').replace(/\b\w/g, (c) => c.toUpperCase()),
+        label: key === 'single-beds' ? 'Single Beds' : (product.categoryLabel || key.replace(/[-_]/g, ' ').replace(/\b\w/g, (c) => c.toUpperCase())),
         products: [],
       };
       current.products.push(product);
