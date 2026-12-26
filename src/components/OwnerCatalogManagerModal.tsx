@@ -120,7 +120,7 @@ export const OwnerCatalogManagerModal: React.FC = () => {
               <option value="king-beds">King Size Beds</option>
               <option value="queen-beds">Queen Size Beds</option>
               <option value="single-beds">Single Beds</option>
-              {availableCategories.filter(([value]) => !['bunk-beds', 'steel-lockers', 'mattress', 'office-tables', 'office-chairs', 'office-workstation', 'wardrobe', 'beds', 'king-beds', 'queen-beds', 'single-beds'].includes(value)).map(([value, label]) => (
+              {availableCategories.map(([value, label]) => (
                 <option key={value} value={value}>{label}</option>
               ))}
             </select>
