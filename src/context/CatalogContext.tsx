@@ -32,22 +32,21 @@ export const CatalogProvider: React.FC<{ children: React.ReactNode }> = ({ child
     const { data, error } = await supabase.from('nad_products').select('id, product').order('updated_at', { ascending: false });
     if (error) { console.error('Supabase products load failed:', error.message); setSaveStatus('error'); return; }
     if (data?.length) {
-      const movedIds = new Set([
-        'double-bed-decorative-headboard-ash',
-        'double-bed-panel-headboard-walnut',
-        'double-bed-plain-headboard-mahogany',
-        'double-bed-storage-headboard-oak',
-        'double-bed-140x190-white',
-      ]);
       const sourceRows = data.map((row: any) => row.product as ProductItem).filter((p: any) => p?.id && p?.title);
+      const doubleBedDefaults = new Map(
+        ALL_PRODUCTS
+          .filter((product) => product.category === 'double-beds')
+          .map((product) => [product.id, product])
+      );
       const kingQueenDefaults = new Map(
         ALL_PRODUCTS
           .filter((product) => ['king-beds', 'queen-beds'].includes(product.category))
           .map((product) => [product.id, product])
       );
       const normalizedRows = sourceRows.map((product) => {
-        if (movedIds.has(product.id)) {
-          return { ...product, category: 'single-beds' as ProductItem['category'], categoryLabel: 'Single Beds' };
+        const defaultDoubleBed = doubleBedDefaults.get(product.id);
+        if (defaultDoubleBed) {
+          return { ...product, category: 'double-beds' as ProductItem['category'], categoryLabel: 'Double Beds' };
         }
         const defaultBed = kingQueenDefaults.get(product.id);
         return defaultBed
@@ -60,6 +59,21 @@ export const CatalogProvider: React.FC<{ children: React.ReactNode }> = ({ child
       const missingKingQueenProducts = [...kingQueenDefaults.values()].filter(
         (product) => !savedIds.has(product.id)
       );
+      const sourceById = new Map(sourceRows.map((product) => [product.id, product]));
+      const changedProducts = normalizedRows.filter((product) => {
+        const original = sourceById.get(product.id);
+        return !!original &&
+          (product.category !== original.category || product.categoryLabel !== original.categoryLabel);
+      });
+      if (migrateIfEmpty && changedProducts.length) {
+        const { error: moveError } = await supabase.from('nad_products').upsert(
+          changedProducts.map((product) => ({ id: product.id, product, updated_at: new Date().toISOString() }))
+        );
+        if (moveError) {
+          console.error('Product category migration failed:', moveError.message);
+          setSaveStatus('error');
+        }
+      }
       const rows = [...normalizedRows, ...missingKingQueenProducts];
       const sourceById = new Map(sourceRows.map((product) => [product.id, product]));
       const changedProducts = normalizedRows.filter((product) => {
