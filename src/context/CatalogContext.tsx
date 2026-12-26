@@ -32,23 +32,15 @@ export const CatalogProvider: React.FC<{ children: React.ReactNode }> = ({ child
     const { data, error } = await supabase.from('nad_products').select('id, product').order('updated_at', { ascending: false });
     if (error) { console.error('Supabase products load failed:', error.message); setSaveStatus('error'); return; }
     if (data?.length) {
-      const movedIds = new Set([
-        'double-bed-decorative-headboard-ash',
-        'double-bed-panel-headboard-walnut',
-        'double-bed-plain-headboard-mahogany',
-        'double-bed-storage-headboard-oak',
-        'double-bed-140x190-white',
-      ]);
       const sourceRows = data.map((row: any) => row.product as ProductItem).filter((p: any) => p?.id && p?.title);
       const kingQueenDefaults = new Map(
         ALL_PRODUCTS
           .filter((product) => ['king-beds', 'queen-beds'].includes(product.category))
           .map((product) => [product.id, product])
       );
+      // Preserve owner-selected categories. Only normalize built-in King/Queen
+      // defaults; never force an edited product back into Single Beds.
       const normalizedRows = sourceRows.map((product) => {
-        if (movedIds.has(product.id)) {
-          return { ...product, category: 'single-beds' as ProductItem['category'], categoryLabel: 'Single Beds' };
-        }
         const defaultBed = kingQueenDefaults.get(product.id);
         return defaultBed
           ? { ...product, category: defaultBed.category, categoryLabel: defaultBed.categoryLabel }
