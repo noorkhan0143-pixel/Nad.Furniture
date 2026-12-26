@@ -1240,7 +1240,7 @@ const openEmailOptions = () => {
                         target.src = SITE_IMAGES.catWardrobeFallback;
                       }
                     }}
-                    className="h-full w-full object-cover"
+                    className="h-full w-full object-contain"
                   />
                 </div>
               </button>
@@ -1265,7 +1265,7 @@ const openEmailOptions = () => {
                         target.src = SITE_IMAGES.catLockersFallback;
                       }
                     }}
-                    className="h-full w-full object-cover"
+                    className="h-full w-full object-contain"
                   />
                 </div>
               </button>
