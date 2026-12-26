@@ -1,6 +1,6 @@
 import React from 'react';
 import { useNavigate } from 'react-router-dom';
-import { ProductItem } from '../data/catalog';
+import { ALL_PRODUCTS, ProductItem } from '../data/catalog';
 import { ProductCard } from './ProductCard';
 
 export interface SeoCategoryConfig {
@@ -23,7 +23,15 @@ const relatedPages = [
 
 export const SeoCategoryPage: React.FC<Props> = ({ config, products }) => {
   const navigate = useNavigate();
-  const categoryProducts = products.filter((product) => config.categories.includes(product.category));
+  // Keep the Office & Home Desks page populated even when a browser has an older
+  // locally cached catalogue; live/saved product records always take precedence.
+  const pageProducts = config.slug === 'office-furniture-uae'
+    ? [...products, ...ALL_PRODUCTS.filter((item) =>
+        ['office-tables', 'office-workstation'].includes(item.category) &&
+        !products.some((saved) => saved.id === item.id)
+      )]
+    : products;
+  const categoryProducts = pageProducts.filter((product) => config.categories.includes(product.category));
   return (
     <section className="min-h-[70vh] bg-white py-10 md:py-14">
       <div className="mx-auto max-w-[1290px] px-6">
@@ -40,7 +48,7 @@ export const SeoCategoryPage: React.FC<Props> = ({ config, products }) => {
         {config.subcategorySections?.length ? (
           <div className="mt-10 space-y-12">
             {config.subcategorySections.map((section) => {
-              const sectionProducts = products.filter((product) => {
+              const sectionProducts = pageProducts.filter((product) => {
                 if (section.group === 'office-desk') {
                   return product.category === 'office-tables' && !/gaming|game table/i.test(product.title + ' ' + product.id);
                 }
