@@ -240,21 +240,25 @@ const openEmailOptions = () => {
 
   const handleCategorySelect = (category: FilterTab) => {
     setMobileMenuOpen(false);
+    setDesktopFurnitureMenuOpen(false);
     if (category === 'office-desks') {
       navigate('/office-furniture-uae/');
       window.scrollTo({ top: 0, behavior: 'smooth' });
       return;
     }
-    if (currentView !== 'home') {
+    // When a visitor selects another category while on an SEO category page,
+    // return to the homepage catalogue before applying that category filter.
+    if (categoryPage || currentView !== 'home') {
+      navigate('/');
       setCurrentView('home');
     }
     setActiveFilter(category);
-    setTimeout(() => {
+    window.setTimeout(() => {
       const el = document.getElementById('featured-items');
       if (el) {
         el.scrollIntoView({ behavior: 'smooth' });
       }
-    }, currentView !== 'home' ? 60 : 0);
+    }, categoryPage || currentView !== 'home' ? 120 : 0);
   };
 
   const scrollToSection = (id: string) => {
