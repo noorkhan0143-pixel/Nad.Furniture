@@ -138,7 +138,7 @@ const SEO_CATEGORY_PAGES: Record<string, SeoCategoryConfig> = {
     "categories": [
       "wardrobe"
     ]
-  }
+  },
   "/sofas-uae": {
     slug: "sofas-uae", title: "Sofas UAE | NAD Furniture", h1: "Sofas",
     description: "Explore sofa options from NAD Furniture for homes and furnishing projects across the UAE.",
