@@ -47,6 +47,11 @@ const pages = [
     description: 'Explore Double Beds (120x190/140x190) from NAD Furniture with product availability and bulk enquiry options across the UAE.'
   },
   {
+    path: 'single-beds-uae',
+    title: 'Single Beds UAE | NAD Furniture',
+    description: 'Explore single beds from NAD Furniture for homes, staff accommodation and bulk projects across the UAE.'
+  },
+  {
     path: 'king-size-beds-uae',
     title: 'King Size Beds UAE | NAD Furniture',
     description: 'Browse King Size Beds from NAD Furniture with product details and bulk enquiry options across the UAE.'
