@@ -62,13 +62,13 @@ export const SeoCategoryPage: React.FC<Props> = ({ config, products }) => {
                       <h2 className="text-[22px] font-bold text-[#1A202C]">{section.label}</h2>
                       <p className="text-xs text-gray-500">{sectionProducts.length} products</p>
                     </div>
-                    <a href={section.href} className="inline-flex items-center gap-1.5 text-sm font-medium text-[#000000] hover:text-[#cf251d] transition-colors">
+                    <a href={`${section.href}-products`} className="inline-flex items-center gap-1.5 text-sm font-medium text-[#000000] hover:text-[#cf251d] transition-colors">
                       <span>View All ({sectionProducts.length})</span>
                       <span aria-hidden="true">→</span>
                     </a>
                   </div>
                   {sectionProducts.length ? (
-                    <div className="grid grid-cols-2 gap-5 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5">
+                    <div id={`${section.href.startsWith("#") ? section.href.slice(1) : section.href}-products`} className="grid grid-cols-2 gap-5 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5">
                       {sectionProducts.map((product) => (
                         <ProductCard key={product.id} product={product} onSelect={(item) => navigate('/?product=' + encodeURIComponent(item.id))} />
                       ))}
