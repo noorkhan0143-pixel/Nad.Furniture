@@ -1200,7 +1200,7 @@ const openEmailOptions = () => {
                 onClick={() => handleCategorySelect('bunk-beds')}
                 className="group text-center cursor-pointer"
               >
-                <h3 className="text-[20px] md:text-[22px] font-bold text-[#1A202C] mb-3 group-hover:text-[#b82105] transition-colors">
+                <h3 className="text-[20px] md:text-[22px] font-bold text-[#1A202C] mb-3 pb-2 border-b border-[#d1d5db] group-hover:text-[#b82105] transition-colors">
                   Bunk Beds
                 </h3>
                 <div className="aspect-square w-full overflow-hidden bg-white">
@@ -1225,7 +1225,7 @@ const openEmailOptions = () => {
                 onClick={() => handleCategorySelect('wardrobe')}
                 className="group text-center cursor-pointer"
               >
-                <h3 className="text-[20px] md:text-[22px] font-bold text-[#1A202C] mb-3 group-hover:text-[#b82105] transition-colors">
+                <h3 className="text-[20px] md:text-[22px] font-bold text-[#1A202C] mb-3 pb-2 border-b border-[#d1d5db] group-hover:text-[#b82105] transition-colors">
                   Wardrobes
                 </h3>
                 <div className="aspect-square w-full overflow-hidden bg-white">
@@ -1250,7 +1250,7 @@ const openEmailOptions = () => {
                 onClick={() => handleCategorySelect('steel-lockers')}
                 className="group text-center cursor-pointer"
               >
-                <h3 className="text-[20px] md:text-[22px] font-bold text-[#1A202C] mb-3 group-hover:text-[#b82105] transition-colors">
+                <h3 className="text-[20px] md:text-[22px] font-bold text-[#1A202C] mb-3 pb-2 border-b border-[#d1d5db] group-hover:text-[#b82105] transition-colors">
                   Lockers
                 </h3>
                 <div className="aspect-square w-full overflow-hidden bg-white">
