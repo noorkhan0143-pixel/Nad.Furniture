@@ -201,6 +201,7 @@ function MainAppContent() {
   const detailProduct = products.find((item) => item.id === productId) || null;
   const categoryPage = SEO_CATEGORY_PAGES[normalizedPath] || null;
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
+  const [desktopFurnitureMenuOpen, setDesktopFurnitureMenuOpen] = useState(false);
   const [emailOptionsOpen, setEmailOptionsOpen] = useState(false);
   const [mobileSubmenu, setMobileSubmenu] = useState<string | null>(null);
   const [isVideoPlaying, setIsVideoPlaying] = useState(false);
@@ -462,22 +463,24 @@ const openEmailOptions = () => {
               >
                 About Us
               </button>
-              <div className="relative group py-1">
+              <div className="relative py-1" onMouseEnter={() => setDesktopFurnitureMenuOpen(true)} onMouseLeave={() => setDesktopFurnitureMenuOpen(false)}>
                 <button
                   type="button"
                   aria-haspopup="true"
+                  aria-expanded={desktopFurnitureMenuOpen}
+                  onClick={() => setDesktopFurnitureMenuOpen((open) => !open)}
                   className="inline-flex items-center gap-1 hover:text-[#b82105] transition-colors whitespace-nowrap shrink-0 cursor-pointer"
                 >
                   Furniture Categories
                   <ChevronDown className="h-3.5 w-3.5" />
                 </button>
-                <div className="invisible opacity-0 group-hover:visible group-hover:opacity-100 group-focus-within:visible group-focus-within:opacity-100 transition-all duration-150 absolute left-0 top-full w-[520px] max-w-[90vw] rounded-b-xl bg-white p-4 text-[#1A202C] shadow-2xl ring-1 ring-black/10 z-50">
+                <div className={`${desktopFurnitureMenuOpen ? "visible opacity-100" : "invisible opacity-0"} transition-all duration-150 absolute left-0 top-full w-[520px] max-w-[90vw] rounded-b-xl bg-white p-4 text-[#1A202C] shadow-2xl ring-1 ring-black/10 z-50`}>
                   <div className="grid grid-cols-2 gap-1">
                     {furnitureCategoryLinks.map((item) => (
                       <button
                         key={item.id}
                         type="button"
-                        onClick={() => handleCategorySelect(item.id)}
+                        onClick={() => { setDesktopFurnitureMenuOpen(false); handleCategorySelect(item.id); }}
                         className="block w-full rounded px-3 py-2.5 text-left text-[13px] font-semibold normal-case text-[#1A202C] hover:bg-[#f7f1e5] hover:text-[#9b1c1c]"
                       >
                         {item.label}
