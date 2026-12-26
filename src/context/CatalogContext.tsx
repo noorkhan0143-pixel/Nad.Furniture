@@ -75,21 +75,6 @@ export const CatalogProvider: React.FC<{ children: React.ReactNode }> = ({ child
         }
       }
       const rows = [...normalizedRows, ...missingKingQueenProducts];
-      const sourceById = new Map(sourceRows.map((product) => [product.id, product]));
-      const changedProducts = normalizedRows.filter((product) => {
-        const original = sourceById.get(product.id);
-        return !!original &&
-          (product.category !== original.category || product.categoryLabel !== original.categoryLabel);
-      });
-      if (migrateIfEmpty && changedProducts.length) {
-        const { error: moveError } = await supabase.from('nad_products').upsert(
-          changedProducts.map((product) => ({ id: product.id, product, updated_at: new Date().toISOString() }))
-        );
-        if (moveError) {
-          console.error('Single Beds category migration failed:', moveError.message);
-          setSaveStatus('error');
-        }
-      }
       setProducts(rows); localStorage.setItem(STORAGE_CATALOG_KEY, JSON.stringify(rows));
     } else if (migrateIfEmpty) {
       let legacy: ProductItem[] = ALL_PRODUCTS;
