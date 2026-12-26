@@ -139,6 +139,10 @@ const SEO_CATEGORY_PAGES: Record<string, SeoCategoryConfig> = {
       "wardrobe"
     ]
   },
+};
+
+
+Object.assign(SEO_CATEGORY_PAGES, {
   "/sofas-uae": {
     slug: "sofas-uae", title: "Sofas UAE | NAD Furniture", h1: "Sofas",
     description: "Explore sofa options from NAD Furniture for homes and furnishing projects across the UAE.",
@@ -175,7 +179,7 @@ const SEO_CATEGORY_PAGES: Record<string, SeoCategoryConfig> = {
     intro: "Browse single bed options and contact NAD Furniture for product details, availability and bulk quotations.",
     categories: ["single-beds"]
   }
-};
+});
 
 
 const NadBrandMark: React.FC<{ className?: string; size?: 'sm' | 'md' | 'lg' }> = ({
