@@ -37,7 +37,7 @@ import { EditableAboutPage } from './components/EditableAboutPage';
 import { ProductDetailPage } from './components/ProductDetailPage';
 import { SeoCategoryPage, SeoCategoryConfig } from './components/SeoCategoryPage';
 
-type FilterTab = 'all' | ProductCategory;
+type FilterTab = 'all' | ProductCategory | 'sofas' | 'safe-box' | 'home-living';
 
 const SEO_CATEGORY_PAGES: Record<string, SeoCategoryConfig> = {
   "/steel-bunk-beds-uae": {
@@ -138,6 +138,42 @@ const SEO_CATEGORY_PAGES: Record<string, SeoCategoryConfig> = {
     "categories": [
       "wardrobe"
     ]
+  }
+  "/sofas-uae": {
+    slug: "sofas-uae", title: "Sofas UAE | NAD Furniture", h1: "Sofas",
+    description: "Explore sofa options from NAD Furniture for homes and furnishing projects across the UAE.",
+    intro: "Browse sofa options and contact NAD Furniture for product details, availability and bulk quotations.",
+    categories: ["sofas"]
+  },
+  "/safe-boxes-uae": {
+    slug: "safe-boxes-uae", title: "Safe Boxes UAE | NAD Furniture", h1: "Safe Box",
+    description: "Explore safe boxes and secure storage solutions from NAD Furniture in the UAE.",
+    intro: "Find safe box options for offices and commercial spaces. Contact NAD Furniture to confirm available models and specifications.",
+    categories: ["safe-box"]
+  },
+  "/home-living-uae": {
+    slug: "home-living-uae", title: "Home & Living UAE | NAD Furniture", h1: "Home & Living",
+    description: "Explore home and living furniture from NAD Furniture across the UAE.",
+    intro: "Browse home and living furniture options and contact NAD Furniture for availability and bulk enquiries.",
+    categories: ["home-living"]
+  },
+  "/office-chairs-uae": {
+    slug: "office-chairs-uae", title: "Office Chairs UAE | NAD Furniture", h1: "Office Chairs",
+    description: "Explore office chairs from NAD Furniture for workplaces and commercial projects across the UAE.",
+    intro: "Browse office chair options and contact NAD Furniture for product details, availability and bulk quotations.",
+    categories: ["office-chairs"]
+  },
+  "/general-office-furniture-uae": {
+    slug: "general-office-furniture-uae", title: "General Office Furniture UAE | NAD Furniture", h1: "General Office Furniture",
+    description: "Explore general office furniture from NAD Furniture for commercial workplaces across the UAE.",
+    intro: "Browse general office furniture and contact NAD Furniture for product details, availability and project quotations.",
+    categories: ["office-furniture"]
+  },
+  "/single-beds-uae": {
+    slug: "single-beds-uae", title: "Single Beds UAE | NAD Furniture", h1: "Single Beds",
+    description: "Explore single beds from NAD Furniture for homes, staff accommodation and bulk projects across the UAE.",
+    intro: "Browse single bed options and contact NAD Furniture for product details, availability and bulk quotations.",
+    categories: ["single-beds"]
   }
 };
 
@@ -241,6 +277,26 @@ const openEmailOptions = () => {
   const handleCategorySelect = (category: FilterTab) => {
     setMobileMenuOpen(false);
     setDesktopFurnitureMenuOpen(false);
+    const categoryRoutes: Partial<Record<FilterTab, string>> = {
+      'steel-lockers': '/steel-lockers-uae/',
+      'sofas': '/sofas-uae/',
+      'safe-box': '/safe-boxes-uae/',
+      'home-living': '/home-living-uae/',
+      'mattress': '/mattresses-uae/',
+      'office-chairs': '/office-chairs-uae/',
+      'wardrobe': '/wardrobes-uae/',
+      'single-beds': '/single-beds-uae/',
+      'office-furniture': '/general-office-furniture-uae/',
+      'bunk-beds': '/steel-bunk-beds-uae/',
+      'beds': '/beds-uae/',
+      'office-desks': '/office-furniture-uae/',
+    };
+    const categoryRoute = categoryRoutes[category];
+    if (categoryRoute) {
+      navigate(categoryRoute);
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+      return;
+    }
     if (category === 'office-desks') {
       navigate('/office-furniture-uae/');
       window.scrollTo({ top: 0, behavior: 'smooth' });
@@ -347,11 +403,19 @@ const openEmailOptions = () => {
   ];
 
   // Keep the top Furniture Categories menu in sync with the category filters shown below.
-  const furnitureCategoryLinks = [
-    { id: 'all' as FilterTab, label: 'All Categories' },
-    ...categoryTabs.filter((tab, index, tabs) =>
-      tabs.findIndex((candidate) => candidate.id === tab.id) === index
-    ),
+  const furnitureCategoryLinks: { id: FilterTab; label: string }[] = [
+    { id: 'steel-lockers', label: 'Steel Lockers & Cabinets' },
+    { id: 'sofas', label: 'Sofas' },
+    { id: 'safe-box', label: 'Safe Box' },
+    { id: 'home-living', label: 'Home & Living' },
+    { id: 'mattress', label: 'Medical & Camp Mattresses' },
+    { id: 'office-chairs', label: 'Office Chairs' },
+    { id: 'wardrobe', label: 'Wardrobes' },
+    { id: 'single-beds', label: 'Single Beds' },
+    { id: 'office-furniture', label: 'General Office Furniture' },
+    { id: 'bunk-beds', label: 'Bunk Beds' },
+    { id: 'beds', label: 'Double Beds' },
+    { id: 'office-desks', label: 'Office & Home Desks' },
   ];
 
   // Furniture menu is built only from categories and product images already present in the live catalogue.
