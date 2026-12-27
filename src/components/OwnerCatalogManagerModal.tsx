@@ -45,9 +45,11 @@ export const OwnerCatalogManagerModal: React.FC = () => {
     setTimeout(() => setCopied(false), 2000);
   };
 
-  const handleDelete = (product: ProductItem) => {
-    if (confirm(`Are you sure you want to delete "${product.title}"?`)) {
-      deleteProduct(product.id);
+  const handleDelete = async (product: ProductItem) => {
+    if (!confirm(`Are you sure you want to delete "${product.title}"?`)) return;
+    const deleted = await deleteProduct(product.id);
+    if (!deleted) {
+      window.alert('Product could not be deleted. No catalogue items were changed; please retry.');
     }
   };
 
