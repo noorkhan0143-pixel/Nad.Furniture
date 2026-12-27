@@ -31,6 +31,7 @@ export const ProductEditorModal: React.FC = () => {
   const [image, setImage] = useState('');
   const [imageCrop, setImageCrop] = useState<'square' | 'landscape' | 'portrait' | 'original'>('original');
   const [alt, setAlt] = useState('');
+  const [description, setDescription] = useState('');
   const [price, setPrice] = useState('');
   const [originalPrice, setOriginalPrice] = useState('');
   const [minOrder, setMinOrder] = useState('');
@@ -53,6 +54,7 @@ export const ProductEditorModal: React.FC = () => {
       setCustomCategoryLabel('');
       setImage(editingProduct.image || '');
       setAlt(editingProduct.alt || editingProduct.title || '');
+      setDescription(editingProduct.description || '');
       setPrice(editingProduct.price || '');
       setOriginalPrice(editingProduct.originalPrice || '');
       setMinOrder(editingProduct.minOrder || '');
@@ -66,6 +68,7 @@ export const ProductEditorModal: React.FC = () => {
       setCustomCategoryLabel('');
       setImage('');
       setAlt('');
+      setDescription('');
       setPrice('');
       setOriginalPrice('');
       setMinOrder('');
@@ -162,7 +165,7 @@ export const ProductEditorModal: React.FC = () => {
     setSpecs(next);
   };
 
-  const handleSubmit = (e: React.FormEvent) => {
+  const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
     if (!title.trim()) {
       setError('Product title is required.');
@@ -187,6 +190,7 @@ export const ProductEditorModal: React.FC = () => {
       image: image.trim(),
       fallbackImage: image.trim(),
       alt: alt.trim() || title.trim(),
+      description: description.trim() || undefined,
       specs: specs.filter((s) => s.trim().length > 0),
       tag: (tag.trim() as any) || undefined,
       price: price.trim() || undefined,
@@ -195,13 +199,17 @@ export const ProductEditorModal: React.FC = () => {
       inStock,
     };
 
-    if (isNewProduct) {
-      addProduct(payload);
-    } else {
-      updateProduct(payload);
+    try {
+      if (isNewProduct) {
+        await addProduct(payload);
+      } else {
+        const saved = await updateProduct(payload);
+        if (!saved) throw new Error('Product could not be saved. No other products were changed.');
+      }
+      closeProductEditor();
+    } catch (err) {
+      setError(err instanceof Error ? err.message : 'Product could not be saved. Please try again.');
     }
-
-    closeProductEditor();
   };
 
   return (
@@ -287,6 +295,20 @@ export const ProductEditorModal: React.FC = () => {
             )}
           </div>
 
+
+          {/* Product Description */}
+          <div>
+            <label className="block text-xs font-semibold uppercase tracking-wider text-gray-700 mb-1">
+              Product Description
+            </label>
+            <textarea
+              value={description}
+              onChange={(e) => setDescription(e.target.value)}
+              rows={4}
+              placeholder="Enter the description shown with this product."
+              className="w-full rounded-lg border border-gray-300 py-2.5 px-3.5 text-sm focus:border-[#cf251d] focus:outline-none focus:ring-1 focus:ring-[#cf251d]"
+            />
+          </div>
 
           {/* Price & Minimum Order */}
           <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
