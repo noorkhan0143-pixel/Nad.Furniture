@@ -6,8 +6,8 @@ const STORAGE_CATALOG_KEY = 'nad_furniture_catalog_v2';
 interface CatalogContextType {
   products: ProductItem[]; isOwner: boolean; saveStatus: 'idle' | 'saved' | 'saving' | 'error';
   loginAsOwner: (password: string) => Promise<boolean>; logoutOwner: () => void;
-  updateProduct: (product: ProductItem) => boolean; addProduct: (product: Omit<ProductItem, 'id'> & { id?: string }) => ProductItem;
-  deleteProduct: (productId: string) => boolean; resetToDefaults: () => void; exportCatalogJson: () => string;
+  updateProduct: (product: ProductItem) => Promise<boolean>; addProduct: (product: Omit<ProductItem, 'id'> & { id?: string }) => Promise<ProductItem>;
+  deleteProduct: (productId: string) => Promise<boolean>; resetToDefaults: () => void; exportCatalogJson: () => string;
   downloadCatalogFile: () => void; importCatalogJson: (rawJson: string) => { success: boolean; message: string; count?: number };
   changeOwnerPasscode: (currentPass: string, newPass: string) => { success: boolean; message: string };
   openProductEditor: (product?: ProductItem | null) => void; editingProduct: ProductItem | null | undefined;
@@ -46,13 +46,9 @@ export const CatalogProvider: React.FC<{ children: React.ReactNode }> = ({ child
           ? { ...product, category: defaultBed.category, categoryLabel: defaultBed.categoryLabel }
           : product;
       });
-      // Restore any King/Queen products missing from the saved catalogue, and
-      // correct their category on existing saved rows so the public page can filter them.
-      const savedIds = new Set(normalizedRows.map((product) => product.id));
-      const missingKingQueenProducts = [...kingQueenDefaults.values()].filter(
-        (product) => !savedIds.has(product.id)
-      );
-      const rows = [...normalizedRows, ...missingKingQueenProducts];
+      // Do not silently restore deleted products. The database catalogue is authoritative;
+      // a product removed by the owner must stay removed after refresh and future logins.
+      const rows = normalizedRows;
       const sourceById = new Map(sourceRows.map((product) => [product.id, product]));
       const changedProducts = normalizedRows.filter((product) => {
         const original = sourceById.get(product.id);
@@ -150,25 +146,69 @@ export const CatalogProvider: React.FC<{ children: React.ReactNode }> = ({ child
     setProducts(items); localStorage.setItem(STORAGE_CATALOG_KEY, JSON.stringify(items)); setSaveStatus('saved'); return true;
   }, [isOwner]);
 
-  const updateProduct = useCallback((product: ProductItem) => {
+  // Each normal product action writes only the selected row. Never upsert the
+  // entire catalogue for a single edit/add/delete, which could overwrite other
+  // products with stale browser state.
+  const updateProduct = useCallback(async (product: ProductItem): Promise<boolean> => {
     if (!isOwner) return false;
-    const next = products.map((p) => p.id === product.id ? product : p);
-    void saveAllProducts(next); return true;
-  }, [isOwner, products, saveAllProducts]);
-
-  const addProduct = useCallback((data: Omit<ProductItem, 'id'> & { id?: string }) => {
-    if (!isOwner) throw new Error('Owner authorization required.');
-    const item: ProductItem = { ...data, id: data.id?.trim() || `${data.category}-${Date.now().toString(36)}`, inStock: data.inStock !== false };
-    void saveAllProducts([item, ...products]); return item;
-  }, [isOwner, products, saveAllProducts]);
-
-  const deleteProduct = useCallback((id: string) => {
-    if (!isOwner) return false;
-    const next = products.filter((p) => p.id !== id);
-    setProducts(next);
-    void supabase.from('nad_products').delete().eq('id', id).then(({ error }) => {
-      if (error) setSaveStatus('error'); else { localStorage.setItem(STORAGE_CATALOG_KEY, JSON.stringify(next)); setSaveStatus('saved'); }
+    setSaveStatus('saving');
+    const { error } = await supabase.from('nad_products').upsert({
+      id: product.id,
+      product,
+      updated_at: new Date().toISOString(),
     });
+    if (error) {
+      console.error('Product update failed:', error.message);
+      setSaveStatus('error');
+      return false;
+    }
+    const next = products.map((current) => current.id === product.id ? product : current);
+    setProducts(next);
+    localStorage.setItem(STORAGE_CATALOG_KEY, JSON.stringify(next));
+    setSaveStatus('saved');
+    return true;
+  }, [isOwner, products]);
+
+  const addProduct = useCallback(async (data: Omit<ProductItem, 'id'> & { id?: string }): Promise<ProductItem> => {
+    if (!isOwner) throw new Error('Owner authorization required.');
+    const item: ProductItem = {
+      ...data,
+      id: data.id?.trim() || `${data.category}-${Date.now().toString(36)}`,
+      inStock: data.inStock !== false,
+    };
+    setSaveStatus('saving');
+    const { error } = await supabase.from('nad_products').insert({
+      id: item.id,
+      product: item,
+      updated_at: new Date().toISOString(),
+    });
+    if (error) {
+      console.error('Product insert failed:', error.message);
+      setSaveStatus('error');
+      throw new Error(error.message);
+    }
+    const next = [item, ...products];
+    setProducts(next);
+    localStorage.setItem(STORAGE_CATALOG_KEY, JSON.stringify(next));
+    setSaveStatus('saved');
+    return item;
+  }, [isOwner, products]);
+
+  const deleteProduct = useCallback(async (id: string): Promise<boolean> => {
+    if (!isOwner) return false;
+    setSaveStatus('saving');
+    // Delete exactly one database row by its stable product ID. Storage images
+    // are deliberately not deleted, and no other product JSON is rewritten.
+    const { error } = await supabase.from('nad_products').delete().eq('id', id);
+    if (error) {
+      console.error('Product delete failed:', error.message);
+      setSaveStatus('error');
+      return false;
+    }
+    const next = products.filter((product) => product.id !== id);
+    setProducts(next);
+    localStorage.setItem(STORAGE_CATALOG_KEY, JSON.stringify(next));
+    setSaveStatus('saved');
     return true;
   }, [isOwner, products]);
 
