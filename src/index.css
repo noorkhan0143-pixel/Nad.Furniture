@@ -49,6 +49,7 @@
 .nad-product-bed img {
   transform: scale(0.96);
   transform-origin: center;
+  filter: contrast(1.06) saturate(1.04) brightness(1.01);
 }
 
 .nad-room-scene img {
