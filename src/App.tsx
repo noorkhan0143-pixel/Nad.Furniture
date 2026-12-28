@@ -1571,8 +1571,8 @@ const openEmailOptions = () => {
             <div
               className="min-h-[240px] md:min-h-[320px] lg:min-h-[440px] bg-cover bg-center lg:rounded-r-[60px]"
               style={{
-                backgroundImage: `url(${SITE_IMAGES.kingBed1})`,
-                backgroundPosition: 'center center',
+                backgroundImage: `url(${SITE_IMAGES.homeFurniture}), url(${SITE_IMAGES.bedroomFallback})`,
+                backgroundPosition: '50% 90%',
               }}
               aria-label="Home furniture"
             />
