@@ -1508,38 +1508,25 @@ const openEmailOptions = () => {
               </div>
 
               <div className="grid grid-cols-2 gap-4 md:gap-0 items-start">
-                <div className="md:mt-[40px] md:-mr-[20px] md:ml-[20px] relative z-10 overflow-hidden rounded-[8px] border border-[#2D3748] bg-white shadow-sm">
+                <div className="md:mt-[40px] md:-mr-[20px] md:ml-[20px] relative z-10 overflow-hidden rounded-[8px] bg-white">
                   <img
                     src={SITE_IMAGES.kingBed2}
-                    alt="king size bed"
+                    alt="Blue upholstered king size bed"
                     loading="lazy"
-                    referrerPolicy="no-referrer"
-                    onError={(e) => {
-                      const target = e.currentTarget;
-                      if (target.src !== SITE_IMAGES.bedroomFallback) {
-                        target.src = SITE_IMAGES.bedroomFallback;
-                      }
-                    }}
-                    className="w-full h-auto object-cover"
+                    decoding="async"
+                    className="block w-full h-auto object-contain"
                   />
                 </div>
-                <div className="overflow-hidden rounded-[8px] border border-[#2D3748] bg-white shadow-sm">
+                <div className="overflow-hidden rounded-[8px] bg-white">
                   <img
                     src={SITE_IMAGES.kingBed1}
-                    alt="king size bed"
+                    alt="King bed in a modern bedroom"
                     loading="lazy"
-                    referrerPolicy="no-referrer"
-                    onError={(e) => {
-                      const target = e.currentTarget;
-                      if (target.src !== SITE_IMAGES.bedroomFallback) {
-                        target.src = SITE_IMAGES.bedroomFallback;
-                      }
-                    }}
-                    className="w-full h-auto object-cover"
+                    decoding="async"
+                    className="block w-full h-auto object-contain"
                   />
                 </div>
-              </div>
-            </div>
+              </div>            </div>
           </div>
         </section>
 
