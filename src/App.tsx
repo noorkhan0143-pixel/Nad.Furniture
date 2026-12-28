@@ -1508,7 +1508,7 @@ const openEmailOptions = () => {
               </div>
 
               <div className="grid grid-cols-2 gap-4 md:gap-0 items-start">
-                <div className="md:mt-[40px] md:-mr-[20px] md:ml-[20px] relative z-10 overflow-hidden rounded-[8px] bg-white">
+                <div className="md:mt-[40px] md:-mr-[20px] md:ml-[20px] relative z-10 nad-media-box nad-product-bed">
                   <img
                     src={SITE_IMAGES.kingBed2}
                     alt="Blue upholstered king size bed"
@@ -1517,7 +1517,7 @@ const openEmailOptions = () => {
                     className="block w-full h-auto object-contain"
                   />
                 </div>
-                <div className="overflow-hidden rounded-[8px] bg-white">
+                <div className="nad-media-box nad-room-scene">
                   <img
                     src={SITE_IMAGES.kingBed1}
                     alt="King bed in a modern bedroom"
