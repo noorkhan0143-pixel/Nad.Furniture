@@ -23,3 +23,34 @@
   background-image: radial-gradient(rgba(255, 255, 255, 0.06) 1px, transparent 1px);
   background-size: 20px 20px;
 }
+
+/* King Bed gallery: preserve image proportions and avoid cropping */
+.nad-media-box {
+  width: 100%;
+  max-width: 1200px;
+  margin: 0 auto;
+  background-color: #ffffff;
+  overflow: hidden;
+  border: 0;
+  border-radius: 0;
+  box-shadow: none;
+}
+
+.nad-media-box img {
+  display: block;
+  width: 100%;
+  height: auto;
+  max-width: 100%;
+  object-fit: contain;
+  filter: none;
+  image-rendering: auto;
+}
+
+.nad-product-bed img {
+  transform: scale(0.96);
+  transform-origin: center;
+}
+
+.nad-room-scene img {
+  filter: contrast(1.03) saturate(1.02);
+}
